@@ -9,6 +9,7 @@ const IKON = {
   kiri: 'M15 6l-6 6 6 6',
   kanan: 'M9 6l6 6-6 6',
   panah: 'M5 12h14M13 6l6 6-6 6',
+  eksternal: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
   cari: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',
   surat: 'M3 6h18v12H3zM3 7l9 7 9-7',
   pesan: 'M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z',

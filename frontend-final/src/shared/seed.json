@@ -1770,6 +1770,7 @@
     },
     "implan_gigi": {
       "judul": "Perencanaan Implan Gigi Berbasis AI",
+      "aplikasi_url": "#",
       "deskripsi": "Demonstrasi interaktif yang memperkenalkan tahapan penelitian AI berbasis citra CBCT, mulai dari identifikasi area edentulous, segmentasi anatomi rahang, hingga rekomendasi dimensi dan visualisasi 3D.",
       "label": [
         "Demo Penelitian",

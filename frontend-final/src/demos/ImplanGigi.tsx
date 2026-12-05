@@ -55,6 +55,7 @@ interface Tahap {
 
 interface ImplanData {
   judul: string;
+  aplikasi_url: string;
   deskripsi: string;
   disclaimer: string;
   label: string[];
@@ -282,7 +283,16 @@ export default function ImplanGigi() {
           <Icon name="kiri" size={18} />
           Kembali ke Inference and Solutions
         </a>
-        <h1>{D.judul}</h1>
+        <div className="ig-kepala__baris">
+          <h1>{D.judul}</h1>
+          <div className="ig-aplikasi">
+            <a className="tombol tombol--utama" href={D.aplikasi_url} target="_blank" rel="noopener">
+              Buka Aplikasi Demo
+              <Icon name="eksternal" size={18} />
+            </a>
+            <p className="ig-aplikasi__ket">Buka aplikasi penelitian di tab baru.</p>
+          </div>
+        </div>
         <p className="ig-kepala__sub">{D.deskripsi}</p>
         <ul className="ig-label">
           {D.label.map((l) => (

@@ -13,6 +13,10 @@
 .ig-kepala { display: grid; gap: var(--jarak-3); justify-items: start; padding-block: var(--jarak-6) var(--jarak-5); }
 .ig-kembali:hover svg { transform: translateX(-4px); }
 .ig-kepala h1 { max-width: 22ch; font-size: var(--judul-2); }
+.ig-kepala__baris { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--jarak-3); width: 100%; }
+.ig-aplikasi { display: grid; gap: var(--jarak-2); justify-items: end; text-align: right; }
+.ig-aplikasi__ket { max-width: 22rem; font-size: var(--teks-kecil); color: var(--warna-teks-sekunder); }
+@media (max-width: 47.99rem) { .ig-aplikasi { justify-items: start; text-align: left; } }
 .ig-kepala__sub { max-width: 46rem; font-size: var(--teks-besar); color: var(--warna-teks-sekunder); }
 .ig-label { display: flex; flex-wrap: wrap; gap: var(--jarak-2); }
 .ig-kepala .banner { width: 100%; font-size: var(--teks-kecil); }
