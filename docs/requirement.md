@@ -59,12 +59,12 @@ Navbar publik menambahkan “Contoh Aplikasi” setelah menu Layanan, menuju bag
 * Tim /tim: susunan anggota \+ pencarian.  
 * Tentang Kami /tentang-kami  
 * Fitur konten yang akan berisi dokumentasi dan berita (masing-masing punya routing page sendiri)  
-* Layanan: hanya dua rute tetap, /layanan/pelatihan dan /layanan/inference-solutions (tidak memakai /layanan/:slug). Isinya hardcode di frontend, tidak ada opsi menambah layanan, dan tidak ada endpoint backend untuk layanan. Pengecualian: demo statis /layanan/inference-solutions/jejak-alumni, /layanan/inference-solutions/perencanaan-implan-gigi, dan /layanan/inference-solutions/document-intelligence \[Lihat §4.3\].  
+* Layanan: hanya dua rute tetap, /layanan/pelatihan dan /layanan/inference-solutions (tidak memakai /layanan/:slug). Isinya hardcode di frontend, tidak ada opsi menambah layanan, dan tidak ada endpoint backend untuk layanan. Pengecualian: demo statis /layanan/inference-solutions/jejak-alumni, /layanan/inference-solutions/perencanaan-implan-gigi, /layanan/inference-solutions/document-intelligence, dan /layanan/inference-solutions/splinevol \[Lihat §4.3\].  
 * List kursus /layanan/pelatihan: dibuatkan kartu untuk display pilihan pelatihan \[Ditunda: aktif setelah Pelatihan Reguler tidak lagi coming soon\]  
 * List layanan dalam 'Inference and Solutions': dibuatkan kartu untuk display layanan konsultasi. Menampilkan dua kategori layanan utama yang dapat menjadi titik awal bagi pengunjung untuk mengenali kebutuhan konsultasi perusahaan. Dua kategori tersebut adalah IT Service Management dan Data Science  
 * Detail kursus /layanan/pelatihan/:kode: fakta, hasil belajar, materi, instruktur. \[Ditunda: aktif setelah Pelatihan Reguler tidak lagi coming soon\]  
 * Toggle bahasa ID/EN dihilangkan, jadi sistem hanya menggunakan bahasa indo, peta lokasi footer, halaman 404\.  
-* List portofolio untuk menampilkan 3 contoh penerapan AI, dengan status tiap entri ditampilkan apa adanya \[Lihat §4.3\]  
+* List portofolio untuk menampilkan 4 contoh penerapan AI, dengan status tiap entri ditampilkan apa adanya \[Lihat §4.3\]  
 * Fitur umum dalam web termasuk: portofolio, list berita, list dokumentasi, paket layanan: Pelatihan dan 'Inference and Solutions', list tim AI Center  
 * Kemudian tiap masuk ke dalam page lain selain beranda, akan menampilkan breadcrumb misalnya Beranda \> Pelatihan. Sehingga menampilkan lokasi yang seharusnya
 
@@ -98,9 +98,9 @@ Pelatihan Reguler tetap terlihat secara sekunder dengan status “Coming Soon”
 
 ### 4.3 Page 'Inference and Solutions' \-\> Inference & Solution
 
-Alur story telling page 'Inference and Solutions' adalah: Hero (memuat carousel pertanyaan untuk menarik minat user untuk berkonsultasi dengan AI Center; arahnya agar user mengetahui urgensi mereka untuk konsultasi solution inference dengan AI Center), jenis solution inference di AI Center, alur solution inference, 3 mock up portofolio (hardcode), dan section kontak kami.
+Alur story telling page 'Inference and Solutions' adalah: Hero (memuat carousel pertanyaan untuk menarik minat user untuk berkonsultasi dengan AI Center; arahnya agar user mengetahui urgensi mereka untuk konsultasi solution inference dengan AI Center), jenis solution inference di AI Center, alur solution inference, 4 mock up portofolio (hardcode), dan section kontak kami.
 
-Portofolio menampilkan tiga kartu hardcode: JejakAlumni, Perencanaan Implan Gigi Berbasis AI, dan DocNext. DocNext menggantikan kartu Algae Finder; album dokumentasi Algae Finder tetap ada. Setiap kartu membuka demo masing-masing. Copy memakai istilah "contoh penerapan". Ketiga demo adalah demonstrasi interaktif, bukan Proof of Concept yang tervalidasi.
+Portofolio menampilkan empat kartu hardcode dalam carousel horizontal: JejakAlumni, Perencanaan Implan Gigi Berbasis AI, DocNext, dan SplineVol (ditambahkan 7 Desember 2026; sebelumnya tiga kartu dalam grid). DocNext menggantikan kartu Algae Finder; album dokumentasi Algae Finder tetap ada. Setiap kartu membuka demo masing-masing. Copy memakai istilah "contoh penerapan". Tiga demo pertama adalah demonstrasi interaktif; SplineVol adalah demonstrasi statis atas penelitian terpublikasi. Keempatnya bukan Proof of Concept yang tervalidasi. Detail carousel: \[Lihat design.md §2\].
 
 **Demo JejakAlumni** adalah contoh penerapan untuk tracer study sekolah, berstatus "Demo Konsep · Data Simulasi". Demo ini hardcode di frontend: tanpa backend, database, data alumni sebenarnya, maupun inferensi AI langsung. Rute prototype `public/jejak-alumni.html`; rute produksi direncanakan /layanan/inference-solutions/jejak-alumni. Halaman memakai `noindex`.
 
@@ -132,6 +132,16 @@ Portofolio menampilkan tiga kartu hardcode: JejakAlumni, Perencanaan Implan Gigi
 * Penerapan pada kontrak, formulir, laporan, dan dokumen operasional disebut sebagai arah pengembangan, bukan kemampuan demo.
 * Nilai transaksi, nama barang, dan nama pihak adalah buatan perancang. Pada Skenario 3 kode barang di invoice sengaja berbeda dari Purchase Order agar keraguan identitas barang nyata.
 * Nama "DocNext" adalah judul demo. Dokumen, antarmuka, dan copy dibuat sendiri, tanpa menyalin atau mengesankan afiliasi dengan vendor lain. Pengecekan web awal bukan clearance merek. \[terbuka\]
+
+**Demo SplineVol** adalah demo penelitian, berstatus "Demo Penelitian · Visualisasi Konseptual"; halaman demo menambah label "Riset Terpublikasi Scopus Q1". Demo ini hardcode di frontend: tanpa backend, kamera, unggah citra, maupun pengukuran volume. Rute produksi /layanan/inference-solutions/splinevol. Halaman memakai `noindex`.
+
+* Isi: konteks, lima tahap terpandu (Akuisisi Citra, Pra-pengolahan, Segmentasi, Interpolasi Cubic Spline, Integrasi Volume), hasil penelitian, perbandingan metode, perangkat, batasan, sumber, dan kontak.
+* Seluruh klaim berasal dari artikel Siswantoro, Asmawati, dan Siswantoro (2022), Journal of Food Engineering 333, 111139. Pengecualian: "Scopus Q1" berasal dari slide presentasi proyek dan disetujui pemilik. Angka atau klaim lain dari slide tidak dipakai.
+* Hasil dilaporkan sebagai hasil pada 50 sampel (30 telur, 10 lemon, 10 jeruk), dibandingkan dengan water displacement. Batasan wajib tampil: hanya objek aksi-simetris, perlu pencahayaan stabil, dan penerapan grading otomatis masih rencana lanjutan.
+* Ilustrasi berupa bentuk lemon sintetis, bukan citra penelitian. Kurva pada tahap Interpolasi Cubic Spline dihitung sebagai natural cubic spline dari titik contoh; tidak ada perhitungan volume sampel.
+* Tidak boleh ada klaim akurasi di luar artikel, penghargaan, identitas klien, atau testimoni.
+* Tombol "Tonton Video Demo" (juga pada Implan Gigi, menggantikan "Buka Aplikasi Demo"; keterangan kecil di bawahnya dihapus) belum memiliki tautan: `video_url` dan `aplikasi_url` masih `#` sampai video tersedia. \[terbuka\]
+* Tangkapan layar GUI pada bagian perangkat juga dimuat di artikel (hak cipta Elsevier); izin penulis perlu dipastikan. \[terbuka\]
 
 ### 4.4 Page Dokumentasi
 

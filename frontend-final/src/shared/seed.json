@@ -169,6 +169,15 @@
           "href": "document-intelligence.html",
           "status": "Demo Konsep · Dokumen Sintetis",
           "cta": "Jelajahi Demo"
+        },
+        {
+          "judul": "SplineVol",
+          "bidang": "Riset Computer Vision",
+          "deskripsi": "Satu citra dapat dipakai untuk mengukur volume telur, lemon, dan jeruk tanpa merusak sampel, melalui interpolasi cubic spline.",
+          "gambar": "splinevol-konseptual.svg",
+          "href": "splinevol.html",
+          "status": "Demo Penelitian · Visualisasi Konseptual",
+          "cta": "Jelajahi Demo"
         }
       ]
     },
@@ -1069,6 +1078,110 @@
         "Tidak ada inferensi AI yang berjalan. Kontrol hanya mengganti tampilan yang sudah disiapkan.",
         "Demo ini bukan alat bantu keputusan klinis dan tidak menghasilkan rencana implan."
       ]
+    },
+    "splinevol": {
+      "judul": "SplineVol",
+      "video_url": "#",
+      "deskripsi": "Demonstrasi alur penelitian sistem visi komputer yang mengukur volume produk hasil alam berbentuk aksi-simetris, seperti telur, lemon, dan jeruk, dari satu citra tampak atas tanpa merusak sampel.",
+      "label": ["Demo Penelitian", "Visualisasi Konseptual", "Riset Terpublikasi Scopus Q1"],
+      "disclaimer": "Demo ini merupakan visualisasi konseptual berdasarkan alur penelitian. Ilustrasi tidak berasal dari citra penelitian, dan tidak ada pengukuran volume yang dijalankan di halaman ini.",
+      "catatan_demo": "Setiap tahap menampilkan ilustrasi yang sudah disiapkan. Tidak ada kamera, citra, atau perhitungan volume sampel yang dijalankan.",
+      "konteks": [
+        { "judul": "Volume sebagai ukuran mutu", "teks": "Volume dipakai dalam sortasi, grading, dan pemantauan tanaman. Bersama berat, volume juga dipakai untuk memperkirakan densitas produk." },
+        { "judul": "Water displacement", "teks": "Metode konvensional berbasis prinsip Archimedes ini akurat, tetapi memakan waktu dan dapat dianggap merusak bagi sebagian produk." },
+        { "judul": "Objek berpori", "teks": "Produk berpori dapat menyerap air saat dicelupkan, sehingga hasil pengukuran dengan water displacement kurang akurat." },
+        { "judul": "Visi komputer 2D", "teks": "Untuk objek aksi-simetris yang memiliki sumbu putar, volume dapat dihitung dari satu citra yang diambil dari satu sudut pandang." }
+      ],
+      "tahap": [
+        {
+          "singkat": "Akuisisi Citra",
+          "judul": "Akuisisi Citra",
+          "inti": "Objek difoto dari atas dengan latar hitam di dalam kotak tertutup, sehingga intensitas cahaya tetap konstan.",
+          "ilustrasi": "Ilustrasi konseptual kotak tertutup berlatar hitam dengan kamera di atas objek, dua lampu, dan laptop yang terhubung lewat kabel USB.",
+          "ditunjukkan": "Susunan perangkat: kotak tertutup berlatar hitam, kamera tepat di atas objek, dua lampu LED, dan laptop.",
+          "penelitian": "Kamera Logitech HD Webcam C270h dipasang sekitar 50 cm di atas objek, dengan dua lampu LED portabel 5 W di dalam kotak bercat hitam berukuran 50 × 50 × 50 cm. Citra diambil dalam ruang warna RGB berukuran 640 × 480 piksel.",
+          "legenda": [{ "kelas": "objek", "teks": "Objek yang diukur" }, { "kelas": "kamera", "teks": "Kamera dan lampu" }]
+        },
+        {
+          "singkat": "Pra-pengolahan",
+          "judul": "Pra-pengolahan Citra",
+          "inti": "Citra berwarna diubah menjadi citra grayscale yang memudahkan objek dipisahkan dari latar.",
+          "ilustrasi": "Ilustrasi konseptual citra RGB, kanal S, kanal V, dan citra grayscale gabungan yang sudah dihaluskan.",
+          "ditunjukkan": "Citra RGB, kanal S dan V hasil transformasi HSV, serta citra grayscale gabungan yang telah dihaluskan.",
+          "penelitian": "Citra RGB ditransformasi ke ruang warna HSV. Objek mudah dibedakan dari latar pada kanal S dan V, sehingga citra grayscale disusun sebagai Gr = 0,3S + 0,7V. Derau kamera dikurangi dengan filter Gaussian 15 × 15.",
+          "legenda": []
+        },
+        {
+          "singkat": "Segmentasi",
+          "judul": "Segmentasi Objek",
+          "inti": "Setiap piksel dikelompokkan menjadi objek (putih) atau latar (hitam), sehingga terbentuk citra biner.",
+          "ilustrasi": "Ilustrasi konseptual citra grayscale, hasil thresholding dengan bintik yang salah kelompok, dan citra biner yang sudah bersih.",
+          "ditunjukkan": "Citra grayscale, hasil thresholding yang masih memuat bintik salah kelompok, dan citra biner setelah operasi morfologi.",
+          "penelitian": "Nilai ambang ditentukan otomatis dengan metode Otsu. Operasi opening dan closing dengan kernel elips 5 × 5 memperbaiki piksel objek yang masuk ke latar dan sebaliknya.",
+          "legenda": []
+        },
+        {
+          "singkat": "Cubic Spline",
+          "judul": "Interpolasi Cubic Spline",
+          "inti": "Tepi setengah atas penampang objek didekati dengan kurva halus yang tersusun dari polinomial kubik per segmen.",
+          "ilustrasi": "Ilustrasi konseptual tepi atas penampang lemon di atas sumbu putar, dengan titik-titik tepi dan kurva spline kubik yang melaluinya.",
+          "keterangan": "Jumlah titik pada ilustrasi hanya contoh. Kurva biru dihitung sebagai natural cubic spline dari titik-titik tersebut.",
+          "ditunjukkan": "Sumbu putar objek, titik-titik pada tepi atas, dan kurva spline kubik yang melalui semua titik itu.",
+          "penelitian": "Citra biner diputar agar sumbu utama objek mendatar, lalu dipotong sesuai kotak pembatasnya. Sebanyak n + 1 titik diambil pada tepi atas. Jumlah titik ditentukan per jenis produk: 5 titik untuk telur, 26 untuk lemon, dan 4 untuk jeruk. Spline kubik memberi pendekatan yang lebih baik untuk kurva nonlinear daripada fungsi linear per segmen, tanpa osilasi polinomial berderajat tinggi.",
+          "legenda": [{ "kelas": "tepi", "teks": "Tepi objek" }, { "kelas": "titik", "teks": "Titik tepi" }, { "kelas": "spline", "teks": "Kurva spline" }]
+        },
+        {
+          "singkat": "Integrasi Volume",
+          "judul": "Integrasi Volume Benda Putar",
+          "inti": "Kurva tepi diputar mengelilingi sumbu sehingga membentuk benda putar, lalu volumenya dihitung dengan integral.",
+          "ilustrasi": "Ilustrasi konseptual penampang lengkap lemon yang diputar mengelilingi sumbu x, dengan irisan melingkar dan rumus volume benda putar.",
+          "ditunjukkan": "Penampang lengkap hasil pencerminan kurva, irisan melingkar, dan arah putaran mengelilingi sumbu x.",
+          "penelitian": "Volume dihitung dengan integral volume benda putar, V = π∫S(x)² dx. Karena S(x) berupa polinomial kubik per segmen, integralnya dapat diselesaikan sebagai penjumlahan per segmen, sehingga komputasinya cepat. Ukuran piksel dikonversi ke satuan nyata dengan faktor skala.",
+          "legenda": [{ "kelas": "benda", "teks": "Benda putar" }, { "kelas": "irisan", "teks": "Irisan melingkar" }]
+        }
+      ],
+      "hasil_pengantar": "Sistem diuji pada 50 sampel yang dibeli acak dari pasar tradisional dan modern di Surabaya: 30 telur, 10 lemon, dan 10 jeruk. Setiap sampel diukur tiga kali, lalu rata-ratanya dibandingkan dengan hasil metode water displacement.",
+      "hasil": [
+        { "judul": "Semua sampel (50)", "nilai": "1,03%", "metrik": "Rata-rata galat relatif absolut", "rincian": "Minimum 0,00% dan maksimum 2,39%. Galat 86% sampel di bawah 2%." },
+        { "judul": "Telur (30)", "nilai": "0,94%", "metrik": "Rata-rata galat relatif absolut", "rincian": "Simpangan baku 0,69%. Telur paling mendekati bentuk aksi-simetris sempurna." },
+        { "judul": "Lemon (10)", "nilai": "1,02%", "metrik": "Rata-rata galat relatif absolut", "rincian": "Simpangan baku 0,79%." },
+        { "judul": "Jeruk (10)", "nilai": "1,30%", "metrik": "Rata-rata galat relatif absolut", "rincian": "Simpangan baku 0,86%." },
+        { "judul": "Korelasi dengan water displacement", "nilai": "R = 0,9997", "metrik": "Koefisien korelasi, semua sampel", "rincian": "Koefisien determinasi (R²) setiap jenis produk di atas 0,99." },
+        { "judul": "Waktu per sampel", "nilai": "0,20–0,25 dtk", "metrik": "Waktu perkiraan volume oleh sistem", "rincian": "Metode water displacement membutuhkan sekitar 60 detik per sampel." }
+      ],
+      "hasil_catatan": [
+        "Uji-t berpasangan dengan α = 0,05 menghasilkan p = 0,8295, sehingga tidak ada perbedaan signifikan antara hasil sistem dan metode water displacement.",
+        "Waktu pemrosesan masih dapat dipercepat dengan kamera industri dan komputer yang lebih cepat."
+      ],
+      "perbandingan_pengantar": "Volume seluruh sampel juga diukur dengan beberapa metode berbasis satu citra dari penelitian lain, lalu dibandingkan dengan water displacement.",
+      "perbandingan": [
+        { "metode": "Interpolasi cubic spline (penelitian ini)", "nilai": "1,03%" },
+        { "metode": "Teorema Pappus", "nilai": "1,57%" },
+        { "metode": "Cakram (disk)", "nilai": "1,63%" },
+        { "metode": "Frustum kerucut", "nilai": "1,67%" },
+        { "metode": "ANN (Siswantoro dkk., 2017)", "nilai": "1,80%" },
+        { "metode": "RBF SVR", "nilai": "2,17%" },
+        { "metode": "ANN (Ziaratban dkk., 2017)", "nilai": "2,42%" },
+        { "metode": "Interpolasi polinomial orde 10", "nilai": "2,84%" },
+        { "metode": "Bola, elipsoid, paraboloid", "nilai": "10,63%" },
+        { "metode": "Kerucut dan frustum kerucut", "nilai": "30,53%" }
+      ],
+      "perangkat": [
+        "Kamera Logitech HD Webcam C270h (HD 720p) yang terhubung lewat USB.",
+        "Dua lampu LED portabel 5 W bertenaga USB.",
+        "Kotak tertutup bercat hitam berukuran 50 × 50 × 50 cm.",
+        "Komputer portabel Intel Core 2 Duo 2,20 GHz, RAM 2 GB, Windows 7.",
+        "Perangkat lunak Visual C++ 2010 dengan pustaka OpenCV dan ALGLIB, dilengkapi antarmuka sederhana untuk pengguna tanpa latar belakang visi komputer."
+      ],
+      "gui_alt": "Antarmuka aplikasi penelitian saat mengukur jeruk: volume 263,67 cc, panjang 8,47 cm, lebar 7,73 cm, waktu eksekusi 224 ms.",
+      "batasan": [
+        "Hanya untuk produk berbentuk aksi-simetris, yaitu yang memiliki sumbu putar seperti telur, lemon, dan jeruk.",
+        "Membutuhkan latar hitam dan pencahayaan stabil; sistem penelitian memakai kotak tertutup.",
+        "Divalidasi pada 50 sampel dari tiga jenis produk. Penelitian menyarankan sampel lebih banyak untuk meningkatkan ketangguhan model.",
+        "Penerapan untuk grading otomatis berbasis ukuran masih menjadi rencana penelitian lanjutan.",
+        "Halaman ini tidak menjalankan pengukuran. Seluruh ilustrasi sudah disiapkan sebelumnya."
+      ],
+      "sumber": "Siswantoro, J., Asmawati, E., & Siswantoro, M. Z. F. N. (2022). A rapid and accurate computer vision system for measuring the volume of axi-symmetric natural products based on cubic spline interpolation. Journal of Food Engineering, 333, 111139. Departemen Teknik Informatika, Universitas Surabaya."
     },
     "tentang": {
       "hero_judul": "Mendekatkan Inovasi AI dengan Kebutuhan Nyata.",

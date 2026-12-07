@@ -1,0 +1,62 @@
+/* Demo SplineVol: tata letak dari implan-gigi.css; di sini hanya stepper lima tahap, ilustrasi, tabel, dan perangkat. */
+.sv-stepper { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 63.99rem) { .sv-stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 47.99rem) { .sv-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Ilustrasi */
+.sv-svg text { font-weight: 600; }
+/* 30 unit pada viewBox 960 agar label masih terbaca saat ilustrasi menyusut di mobile. */
+.sv-teks { font-size: 30px; }
+.sv-svg .sv-teks--terang { fill: var(--warna-putih); }
+.sv-svg .sv-teks--sekunder { fill: var(--warna-teks-sekunder); font-weight: 500; }
+.sv-svg .sv-teks--biru { fill: var(--warna-biru); }
+.sv-svg .sv-rumus { font: 700 40px var(--font-isi); }
+.sv-kotak { fill: #1E2A38; }
+.sv-kamera rect { fill: var(--warna-langit); }
+.sv-kamera circle { fill: var(--warna-navy); stroke: var(--warna-langit); stroke-width: 4; }
+.sv-pandang { fill: none; stroke: var(--warna-langit); stroke-width: 2; stroke-dasharray: 8 8; opacity: .6; }
+.sv-lampu circle { fill: var(--warna-kuning); }
+.sv-lampu path { fill: none; stroke: var(--warna-kuning); stroke-width: 3; stroke-linecap: round; }
+.sv-objek { fill: var(--warna-kuning); stroke: #C9A800; stroke-width: 3; }
+.sv-ukur path { fill: none; stroke: var(--warna-langit); stroke-width: 3; }
+.sv-kabel { fill: none; stroke: var(--warna-navy); stroke-width: 3; stroke-dasharray: 10 7; }
+.sv-laptop rect { fill: var(--warna-putih); stroke: var(--warna-navy); stroke-width: 3; }
+.sv-laptop path { fill: var(--warna-navy); }
+.sv-latar { fill: #1E2A38; }
+.sv-panah { fill: none; stroke: var(--warna-navy); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sv-sorot { fill: none; stroke: var(--warna-oranye); stroke-width: 3; stroke-dasharray: 8 6; }
+.sv-sumbu { fill: none; stroke: var(--warna-navy); stroke-width: 2.5; stroke-dasharray: 10 6; }
+.sv-sumbu-panah { fill: none; stroke: var(--warna-navy); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.sv-tepi { fill: none; stroke: #8FA3B5; stroke-width: 10; stroke-linejoin: round; opacity: .55; }
+.sv-spline { fill: none; stroke: var(--warna-biru); stroke-width: 4; stroke-linejoin: round; }
+.sv-titik { fill: var(--warna-putih); stroke: var(--warna-navy); stroke-width: 3.5; }
+.sv-benda { fill: rgba(37, 71, 244, .1); stroke: var(--warna-biru); stroke-width: 4; stroke-linejoin: round; }
+.sv-irisan { fill: rgba(37, 71, 244, .08); stroke: var(--warna-biru); stroke-width: 2.5; stroke-dasharray: 8 6; }
+.sv-putar { fill: none; stroke: var(--warna-navy); stroke-width: 2.5; }
+.sv-ujung { fill: var(--warna-navy); }
+
+/* Legenda */
+.sv-sw--objek { background: var(--warna-kuning); border-color: #C9A800; border-radius: 50%; }
+.sv-sw--kamera { background: var(--warna-langit); border-color: var(--warna-navy); }
+.sv-sw--tepi { background: rgba(143, 163, 181, .55); }
+.sv-sw--titik { background: var(--warna-putih); border-color: var(--warna-navy); border-radius: 50%; }
+.sv-sw--spline { height: .25rem; background: var(--warna-biru); border-radius: 2px; }
+.sv-sw--benda { background: rgba(37, 71, 244, .1); border-color: var(--warna-biru); }
+.sv-sw--irisan { border: 2px dashed var(--warna-biru); border-radius: 50%; }
+
+/* Perbandingan metode */
+.sv-tabel { width: 100%; max-width: 40rem; border-collapse: collapse; font-size: var(--teks-kecil); }
+.sv-tabel th, .sv-tabel td { padding: var(--jarak-2) var(--jarak-3); border-bottom: 1px solid var(--warna-garis); text-align: left; }
+.sv-tabel thead th { font-weight: 600; color: var(--warna-teks-sekunder); }
+.sv-tabel tbody th { font-weight: 500; }
+.sv-tabel td { font-variant-numeric: tabular-nums; text-align: right; }
+.sv-tabel__utama th, .sv-tabel__utama td { font-weight: 700; color: var(--warna-biru); }
+
+/* Perangkat */
+.sv-perangkat { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.sv-perangkat > div { display: grid; gap: var(--jarak-4); }
+@media (min-width: 64rem) { .sv-perangkat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--jarak-7); } }
+.sv-gui { display: grid; gap: var(--jarak-2); margin: 0; }
+.sv-gui img { width: 100%; height: auto; border: 1px solid var(--warna-garis); border-radius: var(--radius-sedang); }
+.sv-gui figcaption { font-size: var(--teks-kecil); color: var(--warna-teks-sekunder); }
+.sv-sumber { max-width: var(--lebar-baca); font-size: var(--teks-kecil); color: var(--warna-teks-sekunder); }

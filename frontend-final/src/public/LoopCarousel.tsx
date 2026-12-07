@@ -1,0 +1,281 @@
+/* Carousel loop tanpa akhir: geser ke kartu berikutnya selama 5 detik, diam 2 detik, ulangi.
+   Kontainer scroll native (swipe dan scroll manual tetap jalan); set kartu digandakan dan posisi
+   dipindah tepat satu set saat melewati batas, sehingga loop tidak terlihat reset. Gerak otomatis
+   berhenti saat hover, fokus keyboard, sentuhan, tab tersembunyi, atau di luar layar;
+   reduced motion tidak menggerakkan otomatis. */
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { konten } from '../shared/content';
+import { PortfolioCard } from './Common';
+
+const GERAK_MS = 5000;
+const DIAM_MS = 2000;
+const SALINAN_MIN = 3;
+
+const lembut = (t: number): number => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+function useMedia(query: string): boolean {
+  return useSyncExternalStore(
+    (listener) => {
+      const media = matchMedia(query);
+      media.addEventListener('change', listener);
+      return () => media.removeEventListener('change', listener);
+    },
+    () => matchMedia(query).matches,
+    () => false,
+  );
+}
+
+export interface LoopItem { key: string; isi: ReactNode }
+
+export default function LoopCarousel({ items, label }: { items: LoopItem[]; label: string }) {
+  const viewport = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLUListElement>(null);
+  const [salinan, setSalinan] = useState(SALINAN_MIN);
+  const [disorot, setDisorot] = useState(false);
+  const [difokus, setDifokus] = useState(false);
+  const [disentuh, setDisentuh] = useState(false);
+  const [terlihat, setTerlihat] = useState(true);
+  const kurangGerak = useMedia('(prefers-reduced-motion: reduce)');
+  const loop = items.length > 1;
+  const asli = loop ? 1 : 0;
+  const jumlahSalinan = loop ? salinan : 1;
+
+  // Garis waktu disimpan di ref agar jeda melanjutkan dari titik yang sama tanpa lompatan.
+  // `geser`: selisih posisi visual terhadap scrollLeft selama gerak otomatis (transform sub-piksel).
+  const waktu = useRef({ fase: 'gerak' as 'gerak' | 'diam', jalan: 0, awal: 0, tujuan: 0, siap: false, manual: false, posisiKita: -1, lebar: 0, geser: 0 });
+
+  /** Posisi awal tiap kartu salinan pertama dan lebar satu set, dari tata letak aktual. */
+  const ukur = useCallback(() => {
+    const t = track.current;
+    if (!t || !loop) return null;
+    const anak = Array.from(t.children as HTMLCollectionOf<HTMLElement>, (el) => el.offsetLeft);
+    const dasar = anak[0];
+    const awalSet2 = anak[items.length];
+    if (dasar === undefined || awalSet2 === undefined) return null;
+    const lebarSet = awalSet2 - dasar;
+    const titik = anak.slice(0, items.length).map((x) => x - dasar);
+    return { lebarSet, titik };
+  }, [items.length, loop]);
+
+  const geserKe = (el: HTMLElement, x: number) => {
+    waktu.current.posisiKita = x;
+    el.scrollLeft = x;
+  };
+
+  /** Gerak otomatis lewat transform: scrollLeft dibulatkan ke piksel, transform tidak, sehingga kurva tetap halus. */
+  const tampilkan = (el: HTMLElement, x: number) => {
+    const w = waktu.current;
+    w.geser = x - el.scrollLeft;
+    if (track.current) track.current.style.transform = `translate3d(${-w.geser}px, 0, 0)`;
+  };
+
+  /** Pindahkan selisih transform ke scrollLeft dalam frame yang sama: posisi visual tetap, swipe native siap dipakai. */
+  const komit = (el: HTMLElement) => {
+    const w = waktu.current;
+    if (w.geser === 0) return;
+    geserKe(el, el.scrollLeft + w.geser);
+    w.geser = 0;
+    if (track.current) track.current.style.transform = '';
+  };
+
+  /** Jaga posisi di salinan tengah; isi identik sehingga perpindahan satu set tidak terlihat. */
+  const normalkan = useCallback(() => {
+    const el = viewport.current;
+    const u = ukur();
+    if (!el || !u || u.lebarSet <= 0) return;
+    let x = el.scrollLeft;
+    while (x >= 2 * u.lebarSet) x -= u.lebarSet;
+    while (x < u.lebarSet) x += u.lebarSet;
+    if (Math.abs(x - el.scrollLeft) > 0.5) geserKe(el, x);
+  }, [ukur]);
+
+  /** Titik kartu berikutnya setelah posisi x (dalam koordinat scroll). */
+  const berikutnya = useCallback((x: number, arah: 1 | -1 = 1) => {
+    const u = ukur();
+    if (!u) return x;
+    const semua: number[] = [];
+    for (let s = 0; s < jumlahSalinan; s++) for (const p of u.titik) semua.push(p + s * u.lebarSet);
+    return arah === 1 ? (semua.find((p) => p > x + 1) ?? x) : ([...semua].reverse().find((p) => p < x - 1) ?? x);
+  }, [jumlahSalinan, ukur]);
+
+  // Salinan cukup untuk menutup viewport di kedua sisi salinan tengah; posisi awal di salinan tengah.
+  useLayoutEffect(() => {
+    const el = viewport.current;
+    if (!el || !loop) return;
+    const atur = () => {
+      const u = ukur();
+      if (!u || u.lebarSet <= 0) return;
+      const butuh = Math.max(SALINAN_MIN, 2 + Math.ceil(el.clientWidth / u.lebarSet));
+      if (butuh !== salinan) setSalinan(butuh);
+      const w = waktu.current;
+      if (!w.siap) {
+        geserKe(el, u.lebarSet);
+        w.siap = true;
+        w.lebar = el.clientWidth;
+      } else if (el.clientWidth !== w.lebar) {
+        komit(el);
+        w.lebar = el.clientWidth;
+        // Ukuran berubah: kembali ke titik kartu terdekat agar siklus tetap sejajar.
+        const x = el.scrollLeft;
+        const relatif = ((x % u.lebarSet) + u.lebarSet) % u.lebarSet;
+        const dekat = u.titik.reduce((a, b) => (Math.abs(b - relatif) < Math.abs(a - relatif) ? b : a), 0);
+        geserKe(el, u.lebarSet + dekat);
+        w.fase = 'diam';
+        w.jalan = 0;
+      }
+    };
+    atur();
+    const ro = new ResizeObserver(atur);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [items.length, loop, salinan, ukur]);
+
+  // Sentuhan: gerak otomatis ditahan sejak jari menyentuh sampai momentum dan snap selesai,
+  // agar transform tidak bentrok dengan scroll native dan snap sempat bekerja.
+  const jari = useRef(false);
+  const sesiSentuh = useRef(false);
+  const timerLepas = useRef(0);
+  const lepasSentuh = useCallback(() => {
+    window.clearTimeout(timerLepas.current);
+    timerLepas.current = window.setTimeout(() => {
+      if (jari.current) return;
+      sesiSentuh.current = false;
+      setDisentuh(false);
+    }, 300);
+  }, []);
+  useEffect(() => () => window.clearTimeout(timerLepas.current), []);
+
+  // Scroll yang bukan dari animasi = interaksi manual; setelah reda, normalkan dan mulai dari fase diam.
+  useEffect(() => {
+    const el = viewport.current;
+    if (!el || !loop) return;
+    let reda = 0;
+    const onScroll = () => {
+      const w = waktu.current;
+      if (Math.abs(el.scrollLeft - w.posisiKita) > 1) w.manual = true;
+      if (sesiSentuh.current && !jari.current) lepasSentuh();
+      window.clearTimeout(reda);
+      reda = window.setTimeout(() => {
+        if (!w.manual) return;
+        if (!el.contains(document.activeElement)) normalkan();
+        w.manual = false;
+        w.fase = 'diam';
+        w.jalan = 0;
+        w.posisiKita = el.scrollLeft;
+      }, 180);
+    };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      el.removeEventListener('scroll', onScroll);
+      window.clearTimeout(reda);
+    };
+  }, [lepasSentuh, loop, normalkan]);
+
+  // Di luar layar tidak perlu menggerakkan apa pun. Tab tersembunyi sudah menghentikan rAF, dan selang frame dibatasi.
+  useEffect(() => {
+    const el = viewport.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entri) => setTerlihat(entri.some((e) => e.isIntersecting)));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const aktif = loop && !kurangGerak && !disorot && !difokus && !disentuh && terlihat;
+
+  useEffect(() => {
+    const el = viewport.current;
+    if (!el || !aktif) return;
+    const w = waktu.current;
+    let raf = 0;
+    let sebelum: number | null = null;
+    const mulaiGerak = () => {
+      w.fase = 'gerak';
+      w.jalan = 0;
+      w.awal = el.scrollLeft;
+      w.tujuan = berikutnya(w.awal);
+    };
+    if (w.fase === 'gerak' && w.tujuan === w.awal) mulaiGerak();
+    el.dataset.bergerak = '';
+    const frame = (now: number) => {
+      // Batasi selang antar-frame agar frame yang tertunda tidak menjadi lompatan.
+      const dt = sebelum === null ? 0 : Math.min(now - sebelum, 100);
+      sebelum = now;
+      w.jalan += dt;
+      if (w.fase === 'gerak') {
+        const p = Math.min(w.jalan / GERAK_MS, 1);
+        tampilkan(el, w.awal + (w.tujuan - w.awal) * lembut(p));
+        if (p === 1) {
+          komit(el);
+          normalkan();
+          w.fase = 'diam';
+          w.jalan = 0;
+        }
+      } else if (w.jalan >= DIAM_MS) {
+        mulaiGerak();
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    // Jeda di tengah gerak tidak mengubah garis waktu: posisi tetap, gerak dilanjutkan dari progres yang sama.
+    // Scroll manual selama jeda mengatur ulang ke fase diam lewat handler scroll.
+    return () => {
+      cancelAnimationFrame(raf);
+      komit(el);
+      delete el.dataset.bergerak;
+    };
+  }, [aktif, berikutnya, normalkan]);
+
+  return (
+    <div
+      className="loop"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={label}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setDisorot(true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setDisorot(false)}
+      onFocus={() => setDifokus(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setDifokus(false);
+      }}
+    >
+      <div
+        className="loop__viewport"
+        ref={viewport}
+        tabIndex={0}
+        aria-label={`${label}, geser untuk melihat kartu lain`}
+        onTouchStart={() => {
+          jari.current = true;
+          sesiSentuh.current = true;
+          window.clearTimeout(timerLepas.current);
+          setDisentuh(true);
+        }}
+        onTouchEnd={() => {
+          jari.current = false;
+          lepasSentuh();
+        }}
+        onTouchCancel={() => {
+          jari.current = false;
+          lepasSentuh();
+        }}
+      >
+        <ul className="loop__track" ref={track}>
+          {Array.from({ length: jumlahSalinan }, (_, s) => items.map((item) => (
+            <li key={`${s}-${item.key}`} className="loop__item" aria-hidden={s !== asli || undefined} inert={s !== asli || undefined}>
+              {item.isi}
+            </li>
+          )))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/** Island "Jelajahi Portofolio Kami" di Inference: kartu dari `konten.inference.portofolio`. */
+export function PortfolioCarousel() {
+  return (
+    <LoopCarousel
+      label="Portofolio contoh aplikasi"
+      items={konten.inference.portofolio.map((p) => ({ key: p.href, isi: <PortfolioCard portfolio={p} /> }))}
+    />
+  );
+}

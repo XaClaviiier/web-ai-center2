@@ -1,4 +1,4 @@
-/* Demo Perencanaan Implan Gigi: hanya dimuat di public/perencanaan-implan-gigi.html. */
+/* Demo Perencanaan Implan Gigi. Kelas tata letak demo (ig-kepala, ig-stepper, ig-tahap, ig-metrik, ig-lipat) juga dipakai halaman SplineVol. */
 :root {
   /* Turunan khusus ilustrasi. Warna AB, MC, dan target lolos validator palet; oranye selalu berlabel. */
   --ig-ab: var(--warna-biru);
@@ -15,7 +15,6 @@
 .ig-kepala h1 { max-width: 22ch; font-size: var(--judul-2); }
 .ig-kepala__baris { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--jarak-3); width: 100%; }
 .ig-aplikasi { display: grid; gap: var(--jarak-2); justify-items: end; text-align: right; }
-.ig-aplikasi__ket { max-width: 22rem; font-size: var(--teks-kecil); color: var(--warna-teks-sekunder); }
 @media (max-width: 47.99rem) { .ig-aplikasi { justify-items: start; text-align: left; } }
 .ig-kepala__sub { max-width: 46rem; font-size: var(--teks-besar); color: var(--warna-teks-sekunder); }
 .ig-label { display: flex; flex-wrap: wrap; gap: var(--jarak-2); }

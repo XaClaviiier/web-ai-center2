@@ -287,10 +287,9 @@ export default function ImplanGigi() {
           <h1>{D.judul}</h1>
           <div className="ig-aplikasi">
             <a className="tombol tombol--utama" href={D.aplikasi_url} target="_blank" rel="noopener">
-              Buka Aplikasi Demo
+              Tonton Video Demo
               <Icon name="eksternal" size={18} />
             </a>
-            <p className="ig-aplikasi__ket">Buka aplikasi penelitian di tab baru.</p>
           </div>
         </div>
         <p className="ig-kepala__sub">{D.deskripsi}</p>

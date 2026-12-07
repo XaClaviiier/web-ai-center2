@@ -14,6 +14,7 @@ const RUTE: Record<string, string> = {
   'jejak-alumni.html': '/layanan/inference-solutions/jejak-alumni',
   'perencanaan-implan-gigi.html': '/layanan/inference-solutions/perencanaan-implan-gigi',
   'document-intelligence.html': '/layanan/inference-solutions/document-intelligence',
+  'splinevol.html': '/layanan/inference-solutions/splinevol',
   'berita.html': '/berita',
   'dokumentasi.html': '/dokumentasi',
   'tim.html': '/tim',
@@ -250,6 +251,28 @@ export function MemberCard({ member }: { member: Member }) {
         <p className="kartu-tim__label">Bidang Penelitian</p>
         <p>{member.bidangRiset}</p>
       </div>
+    </article>
+  );
+}
+
+export type Portfolio = (typeof konten.inference.portofolio)[number];
+
+/** Kartu "Jelajahi Portofolio Kami" di Inference: seluruh kartu satu tautan ke halaman demo. */
+export function PortfolioCard({ portfolio: p }: { portfolio: Portfolio }) {
+  return (
+    <article className="kartu kartu-album">
+      <a className="kartu-album__tautan" href={route(p.href)}>
+        <img className="kartu__gambar" src={image(p.gambar)} alt="" loading="lazy" />
+        <div className="kartu__isi">
+          <p className="kartu-tim__jabatan">{p.bidang}</p>
+          <h3>{p.judul}</h3>
+          <p className="teks-sekunder">{p.deskripsi}</p>
+          <div className="porto__status">
+            {p.status.split('·').map((status) => <span key={status} className="badge badge--simulasi">{status.trim()}</span>)}
+          </div>
+          <span className="tautan-panah">{p.cta}<Icon name="panah" size={18} /></span>
+        </div>
+      </a>
     </article>
   );
 }

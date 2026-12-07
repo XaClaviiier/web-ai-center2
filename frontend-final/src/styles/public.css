@@ -142,19 +142,11 @@ body[data-halaman="inference"] .hero__aksi { margin-top: var(--jarak-5); }
 .porto .kartu-album__tautan:hover h3 { color: var(--warna-biru); }
 .porto .badge { vertical-align: top; }
 .porto__status { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--jarak-2); }
-@media (max-width: 47.99rem) { .grid-kartu--tiga.porto { grid-template-columns: minmax(0, 1fr); } }
-/* Tiga kolom desktop, dua tablet, satu mobile. Subgrid menyelaraskan tiap baris (gambar, bidang, judul, deskripsi, status, CTA) antarkartu. Semua kartu harus punya jumlah baris sama, jadi subjudul hanya dipakai bila semua kartu memilikinya (ubah span di sini). */
-@media (min-width: 48rem) {
-  .grid-kartu--tiga.porto { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--jarak-4); row-gap: 0; }
-  .porto .kartu-album { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
-  .porto .kartu-album__tautan { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 0; }
-  .porto .kartu__isi { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; row-gap: var(--jarak-3); align-content: start; padding: var(--jarak-4); }
-  .porto .kartu__isi > * { align-self: start; justify-self: start; min-width: 0; }
-  .porto .kartu__isi .tautan-panah { align-self: end; padding-top: 0; margin-top: 0; }
-}
+/* Portofolio Inference memakai LoopCarousel (3 kartu terlihat di desktop). min-width: 0 agar item grid .bagian tidak melebar mengikuti track carousel. */
+.porto { min-width: 0; }
+.porto .kartu-album__tautan .kartu__isi { padding: var(--jarak-4); }
 @media (min-width: 48rem) and (max-width: 63.99rem) {
-  .grid-kartu--tiga.porto { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--jarak-4); }
-  .porto .kartu__isi { padding: var(--jarak-3); row-gap: var(--jarak-2); }
+  .porto .kartu__isi { padding: var(--jarak-3); gap: var(--jarak-2); }
   .porto .kartu__isi h3 { font-size: 1.25rem; }
   .porto .kartu__isi .teks-sekunder { font-size: var(--teks-isi); line-height: 1.6; }
   .porto .badge { font-size: .8125rem; }
@@ -241,6 +233,30 @@ body[data-halaman="index"] .hero {
 .testi__inisial, .testi__foto { width: 3rem; height: 3rem; flex: none; border-radius: var(--radius-penuh); object-fit: cover; }
 .testi__inisial { display: grid; place-items: center; background: var(--warna-navy); color: var(--warna-putih); font-weight: 600; }
 @media (max-width: 56rem) { .testi { grid-template-columns: 1fr; gap: var(--jarak-5); } }
+
+/* Carousel loop (portofolio Inference). Lebar kartu: 1 (mobile, mengintip kartu berikutnya), 2 (tablet), 3 (desktop). */
+.loop { --loop-jarak: var(--jarak-5); --loop-kartu: 85%; min-width: 0; }
+/* position: relative agar turunan absolute (mis. .sr-only di kartu salinan) ikut terpotong, bukan melebarkan halaman. */
+.loop__viewport { position: relative; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: var(--radius-sedang); }
+.loop__viewport::-webkit-scrollbar { display: none; }
+.loop__viewport:focus-visible { outline-offset: 4px; }
+/* Mobile: tinggi alami per kartu; mulai tablet disamakan (stretch). */
+.loop__track { display: flex; align-items: flex-start; gap: var(--loop-jarak); margin: 0; padding: var(--jarak-2) 0 var(--jarak-4); list-style: none; }
+.loop__viewport[data-bergerak] .loop__track { will-change: transform; }
+.loop__item { display: flex; flex: none; width: var(--loop-kartu); }
+.loop__item > .kartu { flex: 1; min-width: 0; }
+@media (hover: none) {
+  /* Snap hanya untuk swipe; dimatikan selama gerak otomatis agar tidak melawan animasi. */
+  .loop__viewport:not([data-bergerak]) { scroll-snap-type: x mandatory; }
+  .loop__item { scroll-snap-align: start; }
+}
+@media (min-width: 48rem) {
+  .loop { --loop-kartu: calc((100% - var(--loop-jarak)) / 2); }
+  .loop__track { align-items: stretch; }
+}
+@media (min-width: 64rem) {
+  .loop { --loop-kartu: calc((100% - 2 * var(--loop-jarak)) / 3); }
+}
 
 /* Kontak */
 .kontak {

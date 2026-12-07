@@ -1,0 +1,18 @@
+---
+import '../../../styles/implan-gigi.css';
+import '../../../styles/splinevol.css';
+import SplineVol from '../../../demos/SplineVol';
+import PublicLayout from '../../../layouts/PublicLayout.astro';
+import { Breadcrumb, Contact } from '../../../public/Common';
+import { konten } from '../../../shared/content';
+
+const d = konten.splinevol;
+---
+<PublicLayout title={`${d.judul} (Demo Penelitian)`} description={d.disclaimer} page="splinevol" noindex>
+  <Breadcrumb items={[{ label: 'Inference and Solutions', href: '/layanan/inference-solutions' }, { label: d.judul }]} />
+  <SplineVol client:load />
+  <Contact
+    title="Tertarik Mengembangkan Solusi AI Serupa?"
+    text="Diskusikan peluang kolaborasi riset atau pengembangan solusi AI sesuai kebutuhan institusi Anda."
+  />
+</PublicLayout>
