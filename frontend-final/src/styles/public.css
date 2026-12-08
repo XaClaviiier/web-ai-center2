@@ -167,8 +167,8 @@ body[data-halaman="index"] .hero {
 .hero__teks { display: grid; gap: var(--jarak-5); justify-items: start; }
 .hero h1 { max-width: 15ch; }
 .hero__teks > p { max-width: 38rem; font-size: var(--teks-besar); }
-/* Sapaan di atas H1: putih, lebih besar dari subjudul (--teks-besar), nama pusat tebal. */
-.hero__teks > .hero__sambutan { margin-bottom: calc(-1 * var(--jarak-3)); font-size: clamp(1.375rem, 1.2rem + .6vw, 1.625rem); font-weight: 500; line-height: 1.3; color: var(--warna-putih); }
+/* Sapaan di atas H1: seluruh kalimat dalam kotak putih bertulisan biru, nama pusat tebal. */
+.hero__teks > .hero__sambutan { padding: .3em .8em; border-radius: var(--radius-kecil); background: var(--warna-putih); font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); font-weight: 500; line-height: 1.3; color: var(--warna-navy); }
 .hero__sambutan strong { font-weight: 700; white-space: nowrap; }
 .hero__aksi { display: flex; flex-wrap: wrap; gap: var(--jarak-3); }
 /* Bola neural = lapisan latar dekoratif; hero dapat tumbuh jika teks melebihi tinggi minimum layar.

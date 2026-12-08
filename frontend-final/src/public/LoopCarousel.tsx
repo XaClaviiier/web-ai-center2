@@ -9,7 +9,8 @@ import { PortfolioCard } from './Common';
 
 const GERAK_MS = 5000;
 const DIAM_MS = 2000;
-const SALINAN_MIN = 3;
+/* Lima salinan: posisi dijaga di salinan ketiga (indeks 2), dua salinan penyangga di tiap sisi agar geser cepat tidak pernah mencapai ujung track. */
+const SALINAN_MIN = 5;
 
 const lembut = (t: number): number => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
@@ -37,7 +38,7 @@ export default function LoopCarousel({ items, label }: { items: LoopItem[]; labe
   const [terlihat, setTerlihat] = useState(true);
   const kurangGerak = useMedia('(prefers-reduced-motion: reduce)');
   const loop = items.length > 1;
-  const asli = loop ? 1 : 0;
+  const asli = loop ? 2 : 0;
   const jumlahSalinan = loop ? salinan : 1;
 
   // Garis waktu disimpan di ref agar jeda melanjutkan dari titik yang sama tanpa lompatan.
@@ -78,14 +79,14 @@ export default function LoopCarousel({ items, label }: { items: LoopItem[]; labe
     if (track.current) track.current.style.transform = '';
   };
 
-  /** Jaga posisi di salinan tengah; isi identik sehingga perpindahan satu set tidak terlihat. */
+  /** Jaga posisi di salinan tengah (indeks 2); isi identik sehingga perpindahan satu set tidak terlihat. */
   const normalkan = useCallback(() => {
     const el = viewport.current;
     const u = ukur();
     if (!el || !u || u.lebarSet <= 0) return;
     let x = el.scrollLeft;
-    while (x >= 2 * u.lebarSet) x -= u.lebarSet;
-    while (x < u.lebarSet) x += u.lebarSet;
+    while (x >= 3 * u.lebarSet) x -= u.lebarSet;
+    while (x < 2 * u.lebarSet) x += u.lebarSet;
     if (Math.abs(x - el.scrollLeft) > 0.5) geserKe(el, x);
   }, [ukur]);
 
@@ -105,11 +106,11 @@ export default function LoopCarousel({ items, label }: { items: LoopItem[]; labe
     const atur = () => {
       const u = ukur();
       if (!u || u.lebarSet <= 0) return;
-      const butuh = Math.max(SALINAN_MIN, 2 + Math.ceil(el.clientWidth / u.lebarSet));
+      const butuh = Math.max(SALINAN_MIN, 4 + Math.ceil(el.clientWidth / u.lebarSet));
       if (butuh !== salinan) setSalinan(butuh);
       const w = waktu.current;
       if (!w.siap) {
-        geserKe(el, u.lebarSet);
+        geserKe(el, 2 * u.lebarSet);
         w.siap = true;
         w.lebar = el.clientWidth;
       } else if (el.clientWidth !== w.lebar) {
@@ -119,7 +120,7 @@ export default function LoopCarousel({ items, label }: { items: LoopItem[]; labe
         const x = el.scrollLeft;
         const relatif = ((x % u.lebarSet) + u.lebarSet) % u.lebarSet;
         const dekat = u.titik.reduce((a, b) => (Math.abs(b - relatif) < Math.abs(a - relatif) ? b : a), 0);
-        geserKe(el, u.lebarSet + dekat);
+        geserKe(el, 2 * u.lebarSet + dekat);
         w.fase = 'diam';
         w.jalan = 0;
       }
@@ -145,7 +146,8 @@ export default function LoopCarousel({ items, label }: { items: LoopItem[]; labe
   }, []);
   useEffect(() => () => window.clearTimeout(timerLepas.current), []);
 
-  // Scroll yang bukan dari animasi = interaksi manual; setelah reda, normalkan dan mulai dari fase diam.
+  // Scroll yang bukan dari animasi = interaksi manual. Mendekati tepi track dirapikan seketika (satu set, tak terlihat);
+  // setelah reda dirapikan lagi ke salinan tengah dan siklus mulai dari fase diam.
   useEffect(() => {
     const el = viewport.current;
     if (!el || !loop) return;
@@ -153,11 +155,13 @@ export default function LoopCarousel({ items, label }: { items: LoopItem[]; labe
     const onScroll = () => {
       const w = waktu.current;
       if (Math.abs(el.scrollLeft - w.posisiKita) > 1) w.manual = true;
+      const u = ukur();
+      if (u && (el.scrollLeft < u.lebarSet || el.scrollLeft > (jumlahSalinan - 1) * u.lebarSet - el.clientWidth)) normalkan();
       if (sesiSentuh.current && !jari.current) lepasSentuh();
       window.clearTimeout(reda);
       reda = window.setTimeout(() => {
         if (!w.manual) return;
-        if (!el.contains(document.activeElement)) normalkan();
+        normalkan();
         w.manual = false;
         w.fase = 'diam';
         w.jalan = 0;
@@ -169,7 +173,7 @@ export default function LoopCarousel({ items, label }: { items: LoopItem[]; labe
       el.removeEventListener('scroll', onScroll);
       window.clearTimeout(reda);
     };
-  }, [lepasSentuh, loop, normalkan]);
+  }, [jumlahSalinan, lepasSentuh, loop, normalkan, ukur]);
 
   // Di luar layar tidak perlu menggerakkan apa pun. Tab tersembunyi sudah menghentikan rAF, dan selang frame dibatasi.
   useEffect(() => {
