@@ -29,6 +29,7 @@ func waktuPg(t *time.Time) pgtype.Timestamptz {
 func (s RepoLog) Daftar(ctx context.Context, p admin.ParamRepoLog) ([]admin.EntriLog, error) {
 	baris, err := s.Q.ListLogAktivitas(ctx, db.ListLogAktivitasParams{
 		Username: p.Username, Jenis: p.Jenis, Dari: waktuPg(p.Dari), Sampai: waktuPg(p.Sampai), Batas: p.Batas, Geser: p.Geser,
+		Urut: p.Urut,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("daftar log aktivitas: %w", err)

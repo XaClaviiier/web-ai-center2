@@ -4,11 +4,27 @@
 -- name: ListLogAktivitas :many
 SELECT id, terjadi_pada, pengguna_sub, username, jenis, aksi, modul, item_id, label_item
 FROM log_aktivitas
+-- Samakan prefiks dan nama modul dengan Format.aktivitas di frontend.
+CROSS JOIN LATERAL (SELECT lower(
+  CASE aksi
+    WHEN 'tambah' THEN 'Menambahkan' WHEN 'ubah' THEN 'Mengubah'
+    WHEN 'post' THEN 'Mempublikasikan' WHEN 'retract' THEN 'Menarik publikasi'
+    WHEN 'restore' THEN 'Memulihkan' WHEN 'hapus_permanen' THEN 'Menghapus permanen'
+    WHEN 'hapus' THEN CASE WHEN modul = 'tim' THEN 'Menghapus permanen' ELSE 'Memindahkan ke trash' END
+  END || ' ' || CASE WHEN modul = 'tim' THEN 'anggota Tim' ELSE modul END
+  || ' "' || label_item || '" (ID ' || item_id || ')'
+) AS aktivitas) AS label
 WHERE (sqlc.arg(username)::text = '' OR username = sqlc.arg(username)::text)
   AND (sqlc.arg(jenis)::text = '' OR jenis = sqlc.arg(jenis)::text)
   AND (sqlc.narg(dari)::timestamptz IS NULL OR terjadi_pada >= sqlc.narg(dari)::timestamptz)
   AND (sqlc.narg(sampai)::timestamptz IS NULL OR terjadi_pada < sqlc.narg(sampai)::timestamptz)
-ORDER BY terjadi_pada DESC, id DESC
+ORDER BY
+  CASE WHEN sqlc.arg(urut)::text = 'waktu_asc' THEN terjadi_pada END ASC,
+  CASE WHEN sqlc.arg(urut)::text = 'username_asc' THEN lower(username) END ASC,
+  CASE WHEN sqlc.arg(urut)::text = 'username_desc' THEN lower(username) END DESC,
+  CASE WHEN sqlc.arg(urut)::text = 'aktivitas_asc' THEN aktivitas END ASC,
+  CASE WHEN sqlc.arg(urut)::text = 'aktivitas_desc' THEN aktivitas END DESC,
+  terjadi_pada DESC, id DESC
 LIMIT sqlc.arg(batas) OFFSET sqlc.arg(geser)::bigint;
 
 -- name: HitungLogAktivitas :one

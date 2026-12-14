@@ -45,7 +45,7 @@ type daftarLogJSON struct {
 
 // parseFilterLog membaca query: page, limit (default 10, maks 50), username, jenis, dari, sampai (YYYY-MM-DD).
 func parseFilterLog(v url.Values) (admin.FilterLog, string) {
-	f := admin.FilterLog{Username: strings.TrimSpace(v.Get("username")), Jenis: v.Get("jenis"), Dari: v.Get("dari"), Sampai: v.Get("sampai")}
+	f := admin.FilterLog{Username: strings.TrimSpace(v.Get("username")), Jenis: v.Get("jenis"), Dari: v.Get("dari"), Sampai: v.Get("sampai"), Urut: v.Get("urut")}
 	for nama, dst := range map[string]*int{"page": &f.Page, "limit": &f.Limit} {
 		if !v.Has(nama) {
 			continue

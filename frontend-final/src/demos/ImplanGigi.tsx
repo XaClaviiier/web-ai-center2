@@ -226,7 +226,7 @@ function BagianDemo() {
     <section ref={demo} className="bagian bagian--muda ig-demo" id="demo" aria-labelledby="ig-j-demo">
       <div className="wadah">
         <div className="ig-kepala-demo">
-          <h2 id="ig-j-demo">Jelajahi empat tahap penelitian.</h2>
+          <h2 id="ig-j-demo">Jelajahi empat tahap penelitian</h2>
           <p className="bagian__sub">{D.catatan_demo}</p>
         </div>
         <ol ref={stepper} className="ig-stepper">
@@ -319,8 +319,8 @@ export default function ImplanGigi() {
         </ul>
       </section>
       <BagianDemo />
-      <section className="bagian wadah" aria-labelledby="ig-j-cara">
-        <h2 id="ig-j-cara">Cara kerja AI dalam penelitian.</h2>
+      <section className="bagian wadah demo-editorial" aria-labelledby="ig-j-cara">
+        <h2 id="ig-j-cara">Cara kerja AI dalam penelitian</h2>
         <div className="ig-daftar-lipat">
           {D.cara_kerja.map((c) => (
             <details key={c.judul} className="ig-lipat">
@@ -332,7 +332,7 @@ export default function ImplanGigi() {
       </section>
       <section className="bagian bagian--muda" id="hasil" aria-labelledby="ig-j-hasil">
         <div className="wadah">
-          <h2 id="ig-j-hasil">Hasil penelitian yang dilaporkan.</h2>
+          <h2 id="ig-j-hasil">Hasil penelitian yang dilaporkan</h2>
           <p className="bagian__sub">{D.hasil_pengantar}</p>
           <ul className="ig-metrik">
             {D.hasil.map((h) => (
@@ -344,7 +344,7 @@ export default function ImplanGigi() {
               </li>
             ))}
           </ul>
-          <ul className="ig-daftar">
+          <ul className="ig-daftar demo-catatan">
             {D.hasil_batasan.map((b) => <li key={b}>{b}</li>)}
           </ul>
           <details className="ig-lipat ig-lipat--lebar">
@@ -355,11 +355,12 @@ export default function ImplanGigi() {
           </details>
         </div>
       </section>
-      <section className="bagian wadah" aria-labelledby="ig-j-batasan">
-        <h2 id="ig-j-batasan">Batasan demo.</h2>
+      <section className="bagian wadah demo-editorial" aria-labelledby="ig-j-batasan">
+        <h2 id="ig-j-batasan">Batasan demo</h2>
         <ul className="ig-daftar">
           {D.batasan.map((b) => <li key={b}>{b}</li>)}
         </ul>
+        <p className="demo-sumber"><strong>Sumber penelitian:</strong> Naufal, M. F. (2026). <i>Sistem rekomendasi dimensi implan gigi berbasis segmentasi dan rekonstruksi citra 3D CBCT</i> [Doctoral dissertation, Institut Teknologi Sepuluh Nopember].</p>
       </section>
     </>
   );

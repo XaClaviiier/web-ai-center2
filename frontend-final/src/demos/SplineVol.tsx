@@ -71,7 +71,7 @@ function BagianDemo() {
     <section ref={demo} className="bagian bagian--muda ig-demo" id="demo" aria-labelledby="sv-j-demo">
       <div className="wadah">
         <div className="ig-kepala-demo">
-          <h2 id="sv-j-demo">Dari satu citra menjadi volume.</h2>
+          <h2 id="sv-j-demo">Dari satu citra menjadi volume</h2>
           <p className="bagian__sub">{D.catatan_demo}</p>
         </div>
         <ol ref={stepper} className="ig-stepper sv-stepper">
@@ -161,7 +161,7 @@ export default function SplineVol() {
       <BagianDemo />
       <section className="bagian bagian--muda" id="hasil" aria-labelledby="sv-j-hasil">
         <div className="wadah">
-          <h2 id="sv-j-hasil">Hasil penelitian yang dilaporkan.</h2>
+          <h2 id="sv-j-hasil">Hasil penelitian yang dilaporkan</h2>
           <p className="bagian__sub">{D.hasil_pengantar}</p>
           <ul className="ig-metrik">
             {D.hasil.map((h) => (
@@ -173,7 +173,7 @@ export default function SplineVol() {
               </li>
             ))}
           </ul>
-          <ul className="ig-daftar">
+          <ul className="ig-daftar demo-catatan">
             {D.hasil_catatan.map((c) => <li key={c}>{c}</li>)}
           </ul>
           <details className="ig-lipat ig-lipat--lebar">
@@ -198,7 +198,7 @@ export default function SplineVol() {
       </section>
       <section className="bagian wadah sv-perangkat" aria-labelledby="sv-j-perangkat">
         <div>
-          <h2 id="sv-j-perangkat">Perangkat yang dipakai.</h2>
+          <h2 id="sv-j-perangkat">Perangkat yang dipakai</h2>
           <ul className="ig-daftar">
             {D.perangkat.map((p) => <li key={p}>{p}</li>)}
           </ul>
@@ -208,12 +208,12 @@ export default function SplineVol() {
           <figcaption>Antarmuka aplikasi penelitian.</figcaption>
         </figure>
       </section>
-      <section className="bagian wadah" aria-labelledby="sv-j-batasan">
-        <h2 id="sv-j-batasan">Batasan.</h2>
+      <section className="bagian wadah demo-editorial" aria-labelledby="sv-j-batasan">
+        <h2 id="sv-j-batasan">Batasan</h2>
         <ul className="ig-daftar">
           {D.batasan.map((b) => <li key={b}>{b}</li>)}
         </ul>
-        <p className="sv-sumber"><strong>Sumber penelitian:</strong> {D.sumber}</p>
+        <p className="demo-sumber"><strong>Sumber penelitian:</strong> {D.sumber} <i>Journal of Food Engineering, 333</i>, Article 111139.</p>
       </section>
     </>
   );

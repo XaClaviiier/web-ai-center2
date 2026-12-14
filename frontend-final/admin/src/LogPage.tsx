@@ -6,6 +6,10 @@ import { Button } from '../../src/components/ui/button';
 import { api } from '../../src/api/api';
 import { is401, useAdmin, useTitle } from './context';
 import Shell from './Shell';
+import SortHeader, { type ArahUrut } from './SortHeader';
+
+const KOLOM_LOG = [['waktu', 'Tanggal & Waktu'], ['aktivitas', 'Aktivitas'], ['username', 'Username']] as const;
+type KolomLog = (typeof KOLOM_LOG)[number][0];
 
 type Filter = { username: string; jenis: string; dari: string; sampai: string };
 const KOSONG: Filter = { username: '', jenis: '', dari: '', sampai: '' };
@@ -26,7 +30,7 @@ export default function LogPage() {
   const admin = useAdmin();
   const [isian, setIsian] = useState<Filter>(KOSONG);
   // `muat` selalu membuat permintaan baru, walau filter sama (nomor permintaan bagian dari key).
-  const [opsi, setOpsi] = useState({ ...KOSONG, page: 1, permintaan: 0 });
+  const [opsi, setOpsi] = useState({ ...KOSONG, page: 1, permintaan: 0, kolom: 'waktu' as KolomLog, arah: 'desc' as ArahUrut });
   const [usernames, setUsernames] = useState<string[]>([]);
   const fokusHasil = useRef(false);
   const hasil = useRef<HTMLDivElement>(null);
@@ -34,7 +38,7 @@ export default function LogPage() {
 
   const log = useQuery({
     queryKey: ['admin-log', opsi],
-    queryFn: () => api.adminLog({ page: opsi.page, username: opsi.username, jenis: opsi.jenis, dari: opsi.dari, sampai: opsi.sampai }),
+    queryFn: () => api.adminLog({ page: opsi.page, username: opsi.username, jenis: opsi.jenis, dari: opsi.dari, sampai: opsi.sampai, urut: `${opsi.kolom}_${opsi.arah}` }),
     gcTime: 0,
   });
 
@@ -54,7 +58,7 @@ export default function LogPage() {
 
   function muat(filter: Filter, page: number) {
     fokusHasil.current = true;
-    setOpsi((o) => ({ ...filter, page, permintaan: o.permintaan + 1 }));
+    setOpsi((o) => ({ ...o, username: filter.username, jenis: filter.jenis, dari: filter.dari, sampai: filter.sampai, page, permintaan: o.permintaan + 1 }));
   }
 
   const ubah = (kunci: keyof Filter, nilai: string) => setIsian((f) => ({ ...f, [kunci]: nilai }));
@@ -89,7 +93,13 @@ export default function LogPage() {
               <caption className="sr-only">Riwayat aktivitas, terbaru dahulu</caption>
               <thead>
                 <tr>
-                  {['Tanggal & Waktu', 'Aktivitas', 'Username'].map((teks) => <th key={teks} scope="col">{teks}</th>)}
+                  {KOLOM_LOG.map(([kolom, label]) => (
+                    <SortHeader key={kolom} label={label} arah={opsi.kolom === kolom ? opsi.arah : undefined}
+                      onClick={() => {
+                        fokusHasil.current = true;
+                        setOpsi((o) => ({ ...o, kolom, arah: o.kolom === kolom && o.arah === 'asc' ? 'desc' : 'asc', page: 1 }));
+                      }} />
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -109,7 +119,7 @@ export default function LogPage() {
             text={terfilter ? 'Coba ubah atau reset filter.' : 'Perubahan data yang berhasil akan tercatat di sini.'}
           />
         )}
-        <Pagination page={data.page} limit={data.limit} total={data.total} onPage={(n) => muat(isian, n)} />
+        <Pagination page={data.page} limit={data.limit} total={data.total} onPage={(n) => muat(opsi, n)} />
       </>
     );
     status = data.total

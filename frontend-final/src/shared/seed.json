@@ -178,6 +178,15 @@
           "href": "splinevol.html",
           "status": "Demo Penelitian · Visualisasi Konseptual",
           "cta": "Jelajahi Demo"
+        },
+        {
+          "judul": "AUDY",
+          "bidang": "Riset AI untuk Keamanan Siber",
+          "deskripsi": "Kenali bagaimana AI membantu organisasi memahami risiko keamanan digital melalui laporan berbahasa Indonesia dan pengawasan manusia.",
+          "gambar": "audy-konseptual.svg",
+          "href": "audy.html",
+          "status": "Demo Penelitian · Simulasi Interaktif",
+          "cta": "Jelajahi Demo"
         }
       ]
     },
@@ -1181,7 +1190,51 @@
         "Penerapan untuk grading otomatis berbasis ukuran masih menjadi rencana penelitian lanjutan.",
         "Halaman ini tidak menjalankan pengukuran. Seluruh ilustrasi sudah disiapkan sebelumnya."
       ],
-      "sumber": "Siswantoro, J., Asmawati, E., & Siswantoro, M. Z. F. N. (2022). A rapid and accurate computer vision system for measuring the volume of axi-symmetric natural products based on cubic spline interpolation. Journal of Food Engineering, 333, 111139. Departemen Teknik Informatika, Universitas Surabaya."
+      "sumber": "Siswantoro, J., Asmawati, E., & Siswantoro, M. Z. F. N. (2022). A rapid and accurate computer vision system for measuring the volume of axi-symmetric natural products based on cubic spline interpolation."
+    },
+    "audy": {
+      "judul": "AUDY — Asisten AI untuk Keamanan Siber",
+      "deskripsi": "Siapa yang boleh melihat data siswa, pelanggan, atau peserta riset? Coba percakapan ini untuk memahami risiko dan menentukan apa yang perlu ditinjau bersama tim Anda.",
+      "disclaimer": "Demo ini merupakan simulasi edukatif berdasarkan penelitian AUDY. Seluruh skenario dan informasi bersifat ilustratif. Tidak ada pengujian keamanan terhadap sistem nyata maupun pemrosesan AI secara langsung. Pengujian keamanan hanya boleh dilakukan dengan izin resmi dari pemilik sistem.",
+      "skenario": [
+        {
+          "nama": "Sekolah",
+          "topik": "Privasi siswa",
+          "pembuka": "Saya mengelola sekolah. Bagaimana kami bisa menjaga privasi siswa?",
+          "situasi": "Panitia kunjungan sekolah menerima daftar peserta. Selain nama dan kelas, daftar itu memuat alamat rumah dan nomor telepon orang tua. Apakah semua panitia memerlukan informasi itu?",
+          "risiko": "Daftar hadir bisa berpindah tangan. Jika alamat dan nomor telepon ikut tersebar, keluarga siswa kehilangan kendali atas siapa yang dapat menghubungi mereka.",
+          "tindakan": "Pisahkan daftar hadir dari kontak darurat. Wali kelas dapat memastikan hanya pendamping yang bertanggung jawab yang menerima kontak tersebut.",
+          "izin": "Izin untuk meninjau daftar hadir tidak mencakup berkas kesehatan siswa. Berkas itu berada di luar pembahasan.",
+          "peran": "Saya bisa merangkum perbedaan kebutuhan panitia dan pendamping. Pihak sekolah yang menentukan siapa yang berhak menerima kontak keluarga.",
+          "ringkasan": "Daftar hadir memuat kontak keluarga yang tidak dibutuhkan semua panitia.",
+          "penanggung_jawab": "Wali kelas dan koordinator kegiatan"
+        },
+        {
+          "nama": "Perusahaan",
+          "topik": "Data pelanggan",
+          "pembuka": "Bagaimana perusahaan kami bisa menjaga data pelanggan?",
+          "situasi": "Tim penjualan ingin membahas tren belanja bulanan. Laporan yang akan dibagikan masih mencantumkan nama dan nomor telepon setiap pembeli.",
+          "risiko": "Peserta rapat bisa mengaitkan pembelian pribadi dengan pelanggan tertentu, padahal mereka hanya perlu melihat tren penjualan.",
+          "tindakan": "Gunakan ringkasan per kategori produk untuk rapat. Minta pengelola data memeriksa apakah identitas pembeli masih terlihat sebelum laporan dibagikan.",
+          "izin": "Persetujuan untuk meninjau laporan penjualan tidak mencakup korespondensi pribadi pelanggan dengan layanan bantuan.",
+          "peran": "Saya bisa membantu menjelaskan mengapa angka penjualan sudah cukup untuk rapat. Pengelola data tetap memeriksa isi laporan dan menyetujui penerimanya.",
+          "ringkasan": "Laporan tren penjualan masih memuat identitas pembeli.",
+          "penanggung_jawab": "Pengelola data pelanggan dan kepala penjualan"
+        },
+        {
+          "nama": "Perguruan Tinggi",
+          "topik": "Kerahasiaan riset",
+          "pembuka": "Bagaimana kampus kami bisa melindungi peserta riset?",
+          "situasi": "Tim peneliti akan mempresentasikan hasil wawancara. Nama peserta sudah dihapus, tetapi kutipan masih menyebut program studi, angkatan, dan jabatan di organisasi mahasiswa.",
+          "risiko": "Di program studi kecil, gabungan beberapa petunjuk dapat membuat peserta dikenali meskipun namanya tidak tertulis.",
+          "tindakan": "Tinjau kutipan bersama ketua tim riset. Hilangkan rincian yang tidak diperlukan dan pastikan penggunaan kutipan sesuai dengan persetujuan peserta.",
+          "izin": "Izin untuk meninjau materi presentasi tidak mencakup rekaman wawancara atau arsip akademik peserta.",
+          "peran": "Saya bisa merangkum alasan sebuah kutipan perlu ditinjau. Peneliti yang memahami konteks dan persetujuan peserta harus memutuskan apakah kutipan layak dibagikan.",
+          "ringkasan": "Rincian dalam kutipan berpotensi mengungkap identitas peserta riset.",
+          "penanggung_jawab": "Ketua tim riset dan penyusun presentasi"
+        }
+      ],
+      "sumber": "Kristyanto, M. A., Lundju, F. O., Matulatan, M. M., Cellonata, C. A., Atvianto, G. M., & Pratiwi, K. M. (2026). AUDY: A semi-autonomous LLM-driven agent for localized automated infrastructure penetration testing."
     },
     "tentang": {
       "hero_judul": "Mendekatkan Inovasi AI dengan Kebutuhan Nyata.",

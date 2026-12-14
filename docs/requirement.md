@@ -12,6 +12,10 @@ Audit log produksi memerlukan identitas sesi terverifikasi, waktu server, penyim
 
 Dokumen aktif. Riwayat perencanaan awal (`00-detail-rencana-web.md`, `01-kontrak-api.md`) tersedia di riwayat Git, commit `5928f05` (tag `arsip-docs-v1`). File planning lain: `stack.md`, `design.md`, `database.md`, `security.md`.
 
+## Pengurutan tabel admin
+
+Klik header kolom untuk mengurutkan dan klik lagi untuk membalik arah. Berita dan Dokumentasi mendukung Tanggal publikasi serta Status (Draft sebelum Posted saat naik); Trash keduanya hanya mengurutkan Tanggal publikasi karena kolom Status tidak tampil. Testimoni hanya mengurutkan Status dan header Posisi tampil sebagai “Jabatan/Status” (label form tetap Posisi); Trash Testimoni tanpa pengurutan. Log Aktivitas mendukung Tanggal & Waktu, Username, dan teks Aktivitas; pengurutan berlaku sebelum pagination, mempertahankan filter aktif, dan kembali ke halaman pertama saat kolom atau arah berubah. Default Log tetap terbaru dahulu. Panah kolom aktif berwarna hijau; kolom lain pudar. Fokus keyboard ditandai garis bawah biru, tanpa kotak sorot.
+
 ## Keputusan khusus prototype - 10 November 2026
 
 Ketentuan berikut berlaku hanya untuk simulasi `prototype/`, mendahului catatan prototype lama yang bertentangan pada bagian selanjutnya. Kebutuhan dan implementasi produksi tidak direvisi pada pekerjaan ini.
@@ -59,12 +63,12 @@ Navbar publik menambahkan “Contoh Aplikasi” setelah menu Layanan, menuju bag
 * Tim /tim: susunan anggota \+ pencarian.  
 * Tentang Kami /tentang-kami  
 * Fitur konten yang akan berisi dokumentasi dan berita (masing-masing punya routing page sendiri)  
-* Layanan: hanya dua rute tetap, /layanan/pelatihan dan /layanan/inference-solutions (tidak memakai /layanan/:slug). Isinya hardcode di frontend, tidak ada opsi menambah layanan, dan tidak ada endpoint backend untuk layanan. Pengecualian: demo statis /layanan/inference-solutions/jejak-alumni, /layanan/inference-solutions/perencanaan-implan-gigi, /layanan/inference-solutions/document-intelligence, dan /layanan/inference-solutions/splinevol \[Lihat §4.3\].  
+* Layanan: hanya dua rute tetap, /layanan/pelatihan dan /layanan/inference-solutions (tidak memakai /layanan/:slug). Isinya hardcode di frontend, tidak ada opsi menambah layanan, dan tidak ada endpoint backend untuk layanan. Pengecualian: demo statis /layanan/inference-solutions/jejak-alumni, /layanan/inference-solutions/perencanaan-implan-gigi, /layanan/inference-solutions/document-intelligence, /layanan/inference-solutions/splinevol, dan /layanan/inference-solutions/audy \[Lihat §4.3\].
 * List kursus /layanan/pelatihan: dibuatkan kartu untuk display pilihan pelatihan \[Ditunda: aktif setelah Pelatihan Reguler tidak lagi coming soon\]  
 * List layanan dalam 'Inference and Solutions': dibuatkan kartu untuk display layanan konsultasi. Menampilkan dua kategori layanan utama yang dapat menjadi titik awal bagi pengunjung untuk mengenali kebutuhan konsultasi perusahaan. Dua kategori tersebut adalah IT Service Management dan Data Science  
 * Detail kursus /layanan/pelatihan/:kode: fakta, hasil belajar, materi, instruktur. \[Ditunda: aktif setelah Pelatihan Reguler tidak lagi coming soon\]  
 * Toggle bahasa ID/EN dihilangkan, jadi sistem hanya menggunakan bahasa indo, peta lokasi footer, halaman 404\.  
-* List portofolio untuk menampilkan 4 contoh penerapan AI, dengan status tiap entri ditampilkan apa adanya \[Lihat §4.3\]  
+* List portofolio untuk menampilkan 5 contoh penerapan AI, dengan status tiap entri ditampilkan apa adanya \[Lihat §4.3\]
 * Fitur umum dalam web termasuk: portofolio, list berita, list dokumentasi, paket layanan: Pelatihan dan 'Inference and Solutions', list tim AI Center  
 * Kemudian tiap masuk ke dalam page lain selain beranda, akan menampilkan breadcrumb misalnya Beranda \> Pelatihan. Sehingga menampilkan lokasi yang seharusnya
 
@@ -77,6 +81,8 @@ Referensi visual dan animasi tiap halaman: \[Lihat design.md §1 dan §2\].
 Alur story telling pada page home adalah: hero, section jenis layanan, section dokumentasi, section testimoni klien (carousel), section berita, section kontak (tombol redirect ke wa ataupun email), footer yang berisi kontak (nomor whatsapp, email, akun instagram, alamat resmi, dan peta lokasi).
 
 Section jenis layanan memuat dua card, yaitu 'Pelatihan' dan ''Inference and Solutions''. Tiap card terdiri dari: judul layanan, deskripsi singkat layanan, button detail layanan untuk mengakses page terkait.
+
+Khusus Beranda, Galeri Dokumentasi, Testimoni, dan Berita terbaru tampil secara independen. Jika API berhasil tetapi tidak mengembalikan item, sembunyikan seluruh bagian terkait, termasuk judul, tautan, dan ruangnya. Saat memuat, tampilkan kerangka. Jika gagal, tampilkan galat dan tombol “Coba lagi”. Halaman daftar dan admin tetap memiliki keadaan kosong.
 
 Section dokumentasi akan menampilkan 3 unggahan dokumentasi terbaru (dari halaman detail dokumentasi), lalu ada button untuk menuju page daftar dokumentasi. Tiap preview item dokumentasi akan muncul dalam bentuk card yang berisi (foto headline, judul, tanggal publikasi dokumentasi terkait), lalu ada button untuk melihat detail dokumentasi yang dipilih.
 
@@ -98,9 +104,9 @@ Pelatihan Reguler tetap terlihat secara sekunder dengan status “Coming Soon”
 
 ### 4.3 Page 'Inference and Solutions' \-\> Inference & Solution
 
-Alur story telling page 'Inference and Solutions' adalah: Hero (memuat carousel pertanyaan untuk menarik minat user untuk berkonsultasi dengan AI Center; arahnya agar user mengetahui urgensi mereka untuk konsultasi solution inference dengan AI Center), jenis solution inference di AI Center, alur solution inference, 4 mock up portofolio (hardcode), dan section kontak kami.
+Alur story telling page 'Inference and Solutions' adalah: Hero (memuat carousel pertanyaan untuk menarik minat user untuk berkonsultasi dengan AI Center; arahnya agar user mengetahui urgensi mereka untuk konsultasi solution inference dengan AI Center), jenis solution inference di AI Center, alur solution inference, 5 contoh portofolio (hardcode), dan section kontak kami.
 
-Portofolio menampilkan empat kartu hardcode dalam carousel horizontal: JejakAlumni, Perencanaan Implan Gigi Berbasis AI, DocNext, dan SplineVol (ditambahkan 7 Desember 2026; sebelumnya tiga kartu dalam grid). DocNext menggantikan kartu Algae Finder; album dokumentasi Algae Finder tetap ada. Setiap kartu membuka demo masing-masing. Copy memakai istilah "contoh penerapan". Tiga demo pertama adalah demonstrasi interaktif; SplineVol adalah demonstrasi statis atas penelitian terpublikasi. Keempatnya bukan Proof of Concept yang tervalidasi. Detail carousel: \[Lihat design.md §2\].
+Portofolio menampilkan lima kartu dalam carousel horizontal: JejakAlumni, Perencanaan Implan Gigi Berbasis AI, DocNext, SplineVol, dan AUDY. DocNext menggantikan kartu Algae Finder; album dokumentasi Algae Finder tetap ada. Setiap kartu membuka demo masing-masing. Copy memakai istilah "contoh penerapan". SplineVol merupakan demonstrasi statis penelitian terpublikasi; empat demo lainnya interaktif. Kelimanya bukan Proof of Concept yang tervalidasi. Detail carousel: \[Lihat design.md §2\].
 
 **Demo JejakAlumni** adalah contoh penerapan untuk tracer study sekolah, berstatus "Demo Konsep · Data Simulasi". Demo ini hardcode di frontend: tanpa backend, database, data alumni sebenarnya, maupun inferensi AI langsung. Rute prototype `public/jejak-alumni.html`; rute produksi direncanakan /layanan/inference-solutions/jejak-alumni. Halaman memakai `noindex`.
 
@@ -117,7 +123,7 @@ Portofolio menampilkan empat kartu hardcode dalam carousel horizontal: JejakAlum
 * Dimensi implan ditampilkan sebagai "Ilustratif / Tidak Ditentukan". Tidak ada angka ukuran implan untuk pasien tertentu.
 * Metrik ditampilkan sebagai hasil evaluasi yang dilaporkan dalam penelitian yang menjadi dasar demonstrasi ini, selalu bersama tugas yang diukur, dan terpisah dari ilustrasi. Klaim kesetaraan dengan dokter gigi, kesiapan klinis, atau keamanan ukuran tidak boleh dipakai.
 * Disclaimer nonklinis wajib terlihat sebelum area demo.
-* Untuk saat ini halaman tidak mencantumkan nama penulis, judul publikasi, maupun tahun terbit (keputusan pemilik). Asal dataset tidak disebut di halaman publik. Copy tidak boleh mengklaim UBAYA AI Center memiliki dataset, mengembangkan model, melakukan studi, atau bermitra secara institusional tanpa verifikasi, dan tidak boleh mengesankan demo memproses dataset penelitian atau data pasien. Bila publikasi atau lisensi data mewajibkan kredit publik, tambahkan bagian referensi penelitian.
+* Bagian “Sumber penelitian” mengutip disertasi Mohammad Farid Naufal (2026), *Sistem rekomendasi dimensi implan gigi berbasis segmentasi dan rekonstruksi citra 3D CBCT*, Institut Teknologi Sepuluh Nopember, dalam format APA 7. Asal dataset tidak disebut di halaman publik. Copy tidak boleh mengklaim UBAYA AI Center memiliki dataset, mengembangkan model, melakukan studi, atau bermitra secara institusional tanpa verifikasi, dan tidak boleh mengesankan demo memproses dataset penelitian atau data pasien.
 * Penampang melintang yang bergerak sepanjang lengkung rahang pada Tahap 1 dan 2 adalah penalaran perancang, bukan fakta dari abstrak penelitian.
 * \[Ditandai\] Tinjauan ahli kedokteran gigi untuk ilustrasi, terutama arah slice, posisi kanal mandibula, bentuk tulang alveolar, dan penempatan implan.
 
@@ -142,6 +148,12 @@ Portofolio menampilkan empat kartu hardcode dalam carousel horizontal: JejakAlum
 * Tidak boleh ada klaim akurasi di luar artikel, penghargaan, identitas klien, atau testimoni.
 * Tombol "Tonton Video Demo" (juga pada Implan Gigi, menggantikan "Buka Aplikasi Demo"; keterangan kecil di bawahnya dihapus) belum memiliki tautan: `video_url` dan `aplikasi_url` masih `#` sampai video tersedia. \[terbuka\]
 * Tangkapan layar GUI pada bagian perangkat juga dimuat di artikel (hak cipta Elsevier); izin penulis perlu dipastikan. \[terbuka\]
+
+**Demo AUDY** di `/layanan/inference-solutions/audy` (`noindex`) berstatus “Demo Penelitian · Simulasi Interaktif”. Kartu kelima ini hanya ada di portofolio Inference, bukan di Testimoni.
+
+* Pengunjung memilih Sekolah, Perusahaan, atau Perguruan Tinggi, lalu memilih pertanyaan tentang dampak, izin, peran AI, tindak lanjut, atau contoh laporan dalam urutan bebas. Semua kasus fiktif. Mulai ulang atau muat ulang menghapus percakapan.
+* Percakapan berjalan lokal, tanpa masukan bebas, unggahan, pemeriksaan nyata, koneksi ke model atau sistem eksternal. Peta di footer AUDY berupa tautan, bukan sematan.
+* Jelaskan manfaat, batas kewenangan, perlunya izin dan peninjauan manusia, serta atribusi peneliti. Jangan sertakan angka akurasi, rincian teknis, instruksi pengujian, identitas sistem, berkas riset asli atau tautan unduh dalam materi publik.
 
 ### 4.4 Page Dokumentasi
 

@@ -1,0 +1,36 @@
+# Keputusan desain portofolio
+
+Panduan untuk menambah atau mengubah kartu di **Inference and Solutions → Jelajahi Portofolio Kami** dan halaman demo yang ditautkannya. Gunakan panduan ini untuk keputusan lintas-demo; lihat [desain situs](design.md) untuk rincian visual tiap demo dan [persyaratan](requirement.md) §4.3 untuk batas klaim serta data tiap riset.
+
+## Penempatan dan hierarki
+
+- Letakkan kartu di `#portofolio` pada `/layanan/inference-solutions`, bukan di Testimoni atau Beranda. Gunakan `PortfolioCard` dan `LoopCarousel` yang sudah ada. Satu kartu menjadi satu tautan ke demo; pertahankan bidang, judul, deskripsi singkat, badge status, dan CTA **Jelajahi Demo**.
+- Pertahankan tiga kartu terlihat pada desktop, dua pada tablet, dan satu dengan sebagian kartu berikutnya terlihat pada HP. Gunakan sampul konseptual bergaya situs dan rasio 960 × 600; beri label **Ilustrasi konseptual** bila gambar bukan artefak nyata. Jangan gunakan tampilan yang menyiratkan data atau hasil penelitian asli.
+- Di halaman demo, beri pengantar singkat dan label status sebelum interaksi. Bila simulasi perlu penjelasan batas, tampilkan disclaimer sebelum kontrol pertama. Letakkan konteks tambahan, hasil terverifikasi, batasan, dan sumber setelah pengalaman utama jika pengunjung tidak membutuhkannya untuk memulai.
+
+## Tata letak dan judul
+
+- Pertahankan padding vertikal responsif **32–48 px** untuk section utama dan CTA demo. Rapatkan padding atas menjadi **12–24 px** untuk section yang langsung mengikuti pengantar atau section putih sebelumnya. Jangan mengurangi target sentuh atau padding panel hanya untuk memendekkan halaman.
+- Seimbangkan blok teks terhadap lebar section, bukan dengan meratakan teks ke tengah. Pada ≥64 rem, gunakan judul di kiri dan isi di kanan untuk blok editorial pendek (misalnya Batasan). Catatan hasil yang independen dapat memakai dua kolom seperti SplineVol; judul, batasan, dan referensi tetap mengikuti kisi baca yang sama. Jangan memecah paragraf atau daftar berurutan hanya untuk mengisi sisi kosong. Pada layar sempit, kembali ke satu kolom dengan urutan baca yang sama.
+- Pertahankan teks isi rata kiri. Gunakan lebar baca yang wajar dan pemenggalan baris yang menghindari satu kata tertinggal di baris terakhir. Jangan merentangkan satu paragraf mengikuti lebar penuh grid kartu.
+- Jangan akhiri judul bagian, kartu, atau demo dengan titik. Pertahankan tanda tanya jika judul memang pertanyaan. Tanda baca pada isi, kutipan, dan referensi mengikuti kaidahnya masing-masing.
+
+## Interaksi, gerak, dan aksesibilitas
+
+- Pilih interaksi yang membantu pengunjung memahami contoh: langkah terpandu untuk proses, filter untuk perbandingan, atau pilihan pertanyaan untuk percakapan. Jangan menambah kontrol yang tidak mengubah isi atau memberi kesan model sedang berjalan padahal jawabannya sudah disiapkan.
+- Pakai gerak singkat sebagai umpan balik, bukan dekorasi berulang. Pada kartu pembuka AUDY, panah bergeser saat hover dengan pointer halus dan kartu sedikit mengecil saat ditekan. Tap dan keyboard tetap berfungsi tanpa animasi; hormati `prefers-reduced-motion`.
+- Pertahankan fokus terlihat dan urutan keyboard mengikuti urutan baca. Jika kontrol yang baru dipilih hilang, pindahkan fokus ke hasil yang relevan. Pada carousel, salinan kartu tidak boleh menerima fokus; pertahankan navigasi manual. Jangan jadikan autoplay tanpa kontrol jeda sebagai pola untuk komponen baru.
+
+## Sumber dan batas publikasi
+
+- Bedakan **demo konsep**, **visualisasi penelitian**, dan hasil riset yang benar-benar diukur. Tulis apa yang disimulasikan, apa yang dihitung, dan apa yang tidak dilakukan demo. Jangan membuat klaim akurasi, kesiapan produksi, manfaat klinis, atau afiliasi tanpa bukti.
+- Tulis atribusi penelitian dalam format **APA 7** dengan label **Sumber penelitian:**. Gunakan hanya metadata yang terverifikasi. Letakkan bersama batasan atau ringkasan riset, dan pertahankan format miring sesuai jenis publikasi. Jangan menggunakan ilustrasi, cuplikan antarmuka, atau PDF pihak lain tanpa izin yang sesuai.
+- **Pengecualian AUDY:** gunakan percakapan terpandu dan laporan fiktif dengan pilihan tetap. Tidak ada input bebas, unggahan, pemindaian, inferensi langsung, atau koneksi chatbot ke sistem eksternal. Ringkasan publik membahas manfaat, izin, keterbatasan, dan peninjauan manusia. Jangan memasukkan angka akurasi, detail implementasi, instruksi pengujian, identitas target, atau berkas asli dan tautan unduh ke aset atau bundle publik. Atribusi bibliografis tetap dicantumkan.
+
+## Sebelum menyetujui penambahan atau revisi
+
+1. Catat tujuan demo, audiens, satu interaksi utama, status simulasi, dan sumber klaim.
+2. Cek kartu dan demo pada **375, 768, dan 1440 px**. Pastikan judul dan baris teks tidak terpotong, tidak ada overflow horizontal, elemen yang terkait berdekatan, dan sisi kosong tidak diisi dengan melebarkan paragraf.
+3. Uji tindakan utama dengan keyboard dan sentuh, termasuk fokus setelah perubahan tampilan serta reduced motion. Periksa rute kartu dan tautan kembali ke portofolio.
+4. Untuk perubahan yang akan disajikan Go, perbarui paket `web/` melalui alur build proyek dan uji rute, aset, serta CSP. Tes dev server saja tidak membuktikan paket Go sudah diperbarui.
+5. Jika keputusan bersama berubah, perbarui dokumen ini. Jika perubahan hanya berlaku untuk satu demo, catat di [desain situs](design.md) dan perbarui [persyaratan](requirement.md) bila perilaku atau batas klaim ikut berubah.

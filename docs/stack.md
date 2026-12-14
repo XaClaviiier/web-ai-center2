@@ -6,6 +6,8 @@ Prototype menyediakan `api.adminLog({ page, username, jenis, dari, sampai })`, r
 
 Kontrak produksi yang direncanakan, **belum tersedia**: `GET /api/admin/log-aktivitas?page=1&limit=10&username=...&jenis=...&dari=YYYY-MM-DD&sampai=YYYY-MM-DD`, respons pagination sesuai §9.2; daftar username untuk filter perlu disertakan sebagai metadata. Field entri produksi camelCase (`terjadiPada`, `penggunaSub`, `itemId`, `labelItem`), timestamp UTC, tanggal filter Jakarta. Endpoint spesifik ini didaftarkan sebelum rute dinamis `:sumber`. Tidak menyediakan POST/PUT/PATCH/DELETE log. Sesi dan `/api/auth/me` perlu memuat username terverifikasi selain nama/role. Rancangan transaksi dan akses: lihat bagian Log Aktivitas di `database.md` dan `security.md`.
 
+Pengurutan Log (Desember 2026): parameter opsional `urut` menerima `waktu_asc`, `waktu_desc`, `username_asc`, `username_desc`, `aktivitas_asc`, atau `aktivitas_desc`; nilai lain ditolak dengan 400. Tanpa parameter, urutan default adalah terbaru dahulu. Server mengurutkan sebelum LIMIT/OFFSET, dengan `terjadi_pada DESC, id DESC` sebagai pemutus seri. Urutan aktivitas memakai teks yang sama dengan tampilan admin, dibandingkan dalam huruf kecil. Pengurutan Berita, Dokumentasi, dan Testimoni dilakukan di browser karena daftar admin tidak berhalaman.
+
 Dokumen aktif. Riwayat perencanaan awal (`00-detail-rencana-web.md`, `01-kontrak-api.md`) tersedia di riwayat Git, commit `5928f05` (tag `arsip-docs-v1`).
 
 ## 1. Alur fase kerja
@@ -120,7 +122,7 @@ Hanya mengembalikan data berstatus posted.
 | GET | `/api/testimoni` | Daftar testimoni |
 | GET | `/api/tim` | Daftar tim; tanpa parameter `q`. Pencarian di prototype dilakukan di browser pada nama, jabatan, dan bidang riset \[terbuka: tetap di browser atau pindah ke server\] |
 
-Layanan (Pelatihan, Inference and Solutions) tidak punya endpoint; isinya hardcode di frontend. Demo JejakAlumni, Perencanaan Implan Gigi, DocNext, dan SplineVol juga tidak punya endpoint: direncanakan sebagai halaman Astro statis dengan island, memakai data lokal \[Lihat requirement.md §4.3\]. Carousel portofolio Inference memakai komponen lokal `LoopCarousel` tanpa library tambahan; Embla tetap dipakai untuk carousel testimoni dan pertanyaan.
+Layanan (Pelatihan, Inference and Solutions) tidak punya endpoint; isinya hardcode di frontend. Demo JejakAlumni, Perencanaan Implan Gigi, DocNext, SplineVol, dan AUDY berupa halaman Astro statis dengan island React dan data lokal \[Lihat requirement.md §4.3\]. Percakapan AUDY hanya memakai pilihan yang telah disiapkan dan tidak disimpan di luar komponen. Carousel portofolio Inference memakai komponen lokal `LoopCarousel` tanpa library tambahan; Embla tetap dipakai untuk carousel testimoni dan pertanyaan.
 
 ### 9.5 Endpoint admin
 

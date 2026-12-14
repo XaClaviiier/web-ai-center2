@@ -202,7 +202,7 @@ export const api = {
   },
 
   // === Admin ===
-  adminLog: async (opsi: { page?: number; username?: string; jenis?: string; dari?: string; sampai?: string } = {}): Promise<Page<Log> & { usernames: string[] }> => {
+  adminLog: async (opsi: { page?: number; username?: string; jenis?: string; dari?: string; sampai?: string; urut?: string } = {}): Promise<Page<Log> & { usernames: string[] }> => {
     const d = await minta('GET', `/api/admin/log-aktivitas${kueri(opsi)}`);
     return { ...halaman(d, d.items as Log[]), usernames: d.usernames };
   },

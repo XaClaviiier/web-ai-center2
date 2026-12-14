@@ -200,6 +200,7 @@ body[data-halaman="index"] .hero {
 
 /* Lembar: section Beranda bertumpuk */
 .lembar { position: relative; padding-block: clamp(var(--jarak-7), 6vw, var(--jarak-8)); border-radius: var(--radius-besar) var(--radius-besar) 0 0; margin-top: calc(var(--radius-besar) * -1); box-shadow: 0 -10px 30px rgba(10, 34, 64, .06); }
+.lembar:has(.lembar__kosong) { display: none; }
 .lembar--putih { background: var(--warna-putih); }
 .lembar--muda { background: var(--warna-langit-muda); }
 .lembar--langit { background: var(--warna-langit); }
@@ -341,6 +342,40 @@ body[data-halaman="index"] .hero {
 .bagian--muda > .wadah { display: grid; gap: var(--jarak-5); justify-items: start; }
 .bagian__sub { max-width: 42rem; font-size: var(--teks-besar); color: var(--warna-teks-sekunder); }
 .bagian > .tombol { justify-self: start; }
+
+/* Demo portofolio: rapatkan alur baca tanpa memadatkan panel interaktif. */
+:where(body[data-halaman="jejak-alumni"], body[data-halaman="perencanaan-implan-gigi"], body[data-halaman="document-intelligence"], body[data-halaman="splinevol"], body[data-halaman="audy"]) {
+  --jarak-bagian-demo: clamp(var(--jarak-6), 4vw, var(--jarak-7));
+
+  & :is(#utama, #utama > astro-island) > .bagian,
+  & #utama > .kontak { padding-block: var(--jarak-bagian-demo); }
+
+  & :is(#utama, #utama > astro-island) > header + .bagian,
+  & :is(#utama, #utama > astro-island) > .bagian:not(.bagian--muda) + .bagian:not(.bagian--muda) {
+    padding-block-start: clamp(var(--jarak-3), 2vw, var(--jarak-5));
+  }
+
+  & #utama :is(p, .ig-daftar li, .dn-daftar li, .ja-langkah li) { text-wrap: pretty; }
+}
+
+/* Bagian editorial memakai lebar grid tanpa membuat baris teks terlalu panjang. */
+.demo-editorial { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.demo-editorial > :not(h2) { width: 100%; max-width: 70ch; }
+.demo-catatan { width: 100%; }
+
+@media (min-width: 64rem) {
+  .demo-editorial { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--jarak-7); }
+  .demo-editorial > :not(h2) { grid-column: 2; }
+  .ig-daftar.demo-catatan {
+    max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--jarak-7);
+    align-items: start;
+  }
+}
+
+#portofolio .kartu__isi > .teks-sekunder { text-wrap: pretty; }
+
 .segera { display: grid; gap: var(--jarak-2); padding: var(--jarak-6); border: 1px dashed var(--warna-garis); border-radius: var(--radius-sedang); }
 .segera strong { font: 700 var(--judul-3)/1.2 var(--font-judul); }
 /* Pelatihan: pemilih tujuan dan dua layanan aktif. */

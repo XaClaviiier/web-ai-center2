@@ -50,6 +50,7 @@ func TestWebNyataSemuaRuteTersaji(t *testing.T) {
 	})
 	for _, rute := range []string{"/", "/berita", "/dokumentasi", "/tim", "/tentang-kami", "/layanan/pelatihan", "/layanan/inference-solutions",
 		"/layanan/inference-solutions/jejak-alumni", "/layanan/inference-solutions/perencanaan-implan-gigi", "/layanan/inference-solutions/document-intelligence",
+		"/layanan/inference-solutions/splinevol", "/layanan/inference-solutions/audy",
 		"/admin", "/admin/", "/assets/fonts/GeneralSans-Regular.woff2", "/assets/img/AI-Center_Logo.png"} {
 		rec := httptest.NewRecorder()
 		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, rute, nil))

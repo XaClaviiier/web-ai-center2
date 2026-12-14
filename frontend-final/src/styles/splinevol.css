@@ -59,4 +59,3 @@
 .sv-gui { display: grid; gap: var(--jarak-2); margin: 0; }
 .sv-gui img { width: 100%; height: auto; border: 1px solid var(--warna-garis); border-radius: var(--radius-sedang); }
 .sv-gui figcaption { font-size: var(--teks-kecil); color: var(--warna-teks-sekunder); }
-.sv-sumber { max-width: var(--lebar-baca); font-size: var(--teks-kecil); color: var(--warna-teks-sekunder); }

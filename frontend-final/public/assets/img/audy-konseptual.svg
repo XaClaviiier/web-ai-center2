@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <title>Percakapan AUDY tentang privasi dan laporan keamanan</title>
+  <rect width="960" height="600" fill="#F1F7FC"/>
+  <g stroke="#0A2240" stroke-width="6" fill="white" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 149h422q24 0 24 24v224q0 24-24 24H208l-72 66v-66H96q-24 0-24-24V173q0-24 24-24Z"/>
+    <rect x="586" y="112" width="280" height="375" rx="23"/>
+    <path d="M634 170h128m-128 29h176M144 221h202m-202 33h145" stroke-width="12"/>
+    <path d="M636 272h174m-174 64h174m-174 64h174" stroke="#D8EBF8" stroke-width="22"/>
+    <path d="M680 272h72m-72 64h123m-123 64h98" stroke="#2547F4" stroke-width="9"/>
+    <path d="m629 268 10 10 18-22m-28 76 10 10 18-22m-28 76 10 10 18-22" stroke="#0C7C6C" fill="none" stroke-width="8"/>
+    <g stroke="none" fill="#2547F4"><circle cx="154" cy="342" r="12"/><circle cx="194" cy="342" r="12"/><circle cx="234" cy="342" r="12"/></g>
+    <path d="M440 188q66 52 148 62v91q0 131-148 202-148-71-148-202v-91q82-10 148-62Z" fill="#2547F4" stroke="#F1F7FC" stroke-width="15"/>
+    <path d="M440 232q48 34 109 45v66q0 92-109 155-109-63-109-155v-66q61-11 109-45Z" fill="none" stroke="white"/>
+    <path d="m387 355 37 37 71-77" stroke="#3CFBC5" stroke-width="18" fill="none"/>
+  </g>
+  <rect x="28" y="26" width="400" height="56" rx="28" fill="#F3D502"/>
+  <text x="228" y="63" font-family="General Sans,Segoe UI,Arial,sans-serif" font-size="29" font-weight="700" fill="#0A2240" text-anchor="middle">Ilustrasi konseptual</text>
+</svg>

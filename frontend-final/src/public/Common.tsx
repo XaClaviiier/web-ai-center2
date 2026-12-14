@@ -15,6 +15,7 @@ const RUTE: Record<string, string> = {
   'perencanaan-implan-gigi.html': '/layanan/inference-solutions/perencanaan-implan-gigi',
   'document-intelligence.html': '/layanan/inference-solutions/document-intelligence',
   'splinevol.html': '/layanan/inference-solutions/splinevol',
+  'audy.html': '/layanan/inference-solutions/audy',
   'berita.html': '/berita',
   'dokumentasi.html': '/dokumentasi',
   'tim.html': '/tim',
@@ -99,7 +100,7 @@ export function Contact({ title, text, headingId = 'judul-kontak', className, te
   );
 }
 
-export function Footer() {
+export function Footer({ sematkanPeta = true }: { sematkanPeta?: boolean }) {
   const k = konten.kontak;
   const jelajahi = [
     ['Pelatihan', 'pelatihan.html'],
@@ -150,7 +151,7 @@ export function Footer() {
         </address>
         <div className="footer__peta">
           <h2>Peta lokasi</h2>
-          <iframe src={k.peta_embed} title="Peta lokasi UBAYA AI Center" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          {sematkanPeta && <iframe src={k.peta_embed} title="Peta lokasi UBAYA AI Center" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />}
           <a href={k.peta_url} target="_blank" rel="noopener">Buka di Google Maps</a>
         </div>
       </div>

@@ -79,12 +79,27 @@ const listLogAktivitas = `-- name: ListLogAktivitas :many
 
 SELECT id, terjadi_pada, pengguna_sub, username, jenis, aksi, modul, item_id, label_item
 FROM log_aktivitas
+CROSS JOIN LATERAL (SELECT lower(
+  CASE aksi
+    WHEN 'tambah' THEN 'Menambahkan' WHEN 'ubah' THEN 'Mengubah'
+    WHEN 'post' THEN 'Mempublikasikan' WHEN 'retract' THEN 'Menarik publikasi'
+    WHEN 'restore' THEN 'Memulihkan' WHEN 'hapus_permanen' THEN 'Menghapus permanen'
+    WHEN 'hapus' THEN CASE WHEN modul = 'tim' THEN 'Menghapus permanen' ELSE 'Memindahkan ke trash' END
+  END || ' ' || CASE WHEN modul = 'tim' THEN 'anggota Tim' ELSE modul END
+  || ' "' || label_item || '" (ID ' || item_id || ')'
+) AS aktivitas) AS label
 WHERE ($1::text = '' OR username = $1::text)
   AND ($2::text = '' OR jenis = $2::text)
   AND ($3::timestamptz IS NULL OR terjadi_pada >= $3::timestamptz)
   AND ($4::timestamptz IS NULL OR terjadi_pada < $4::timestamptz)
-ORDER BY terjadi_pada DESC, id DESC
-LIMIT $6 OFFSET $5::bigint
+ORDER BY
+  CASE WHEN $5::text = 'waktu_asc' THEN terjadi_pada END ASC,
+  CASE WHEN $5::text = 'username_asc' THEN lower(username) END ASC,
+  CASE WHEN $5::text = 'username_desc' THEN lower(username) END DESC,
+  CASE WHEN $5::text = 'aktivitas_asc' THEN aktivitas END ASC,
+  CASE WHEN $5::text = 'aktivitas_desc' THEN aktivitas END DESC,
+  terjadi_pada DESC, id DESC
+LIMIT $7 OFFSET $6::bigint
 `
 
 type ListLogAktivitasParams struct {
@@ -92,18 +107,21 @@ type ListLogAktivitasParams struct {
 	Jenis    string
 	Dari     pgtype.Timestamptz
 	Sampai   pgtype.Timestamptz
+	Urut     string
 	Geser    int64
 	Batas    int32
 }
 
 // Log aktivitas admin (migrasi 00003). Hanya baca dari aplikasi; baris ditulis trigger catat_aktivitas.
 // Filter tanggal berupa batas UTC [dari, sampai) yang dihitung pemanggil dari hari Asia/Jakarta (NULL = tanpa batas).
+// Samakan prefiks dan nama modul dengan Format.aktivitas di frontend.
 func (q *Queries) ListLogAktivitas(ctx context.Context, arg ListLogAktivitasParams) ([]LogAktivita, error) {
 	rows, err := q.db.Query(ctx, listLogAktivitas,
 		arg.Username,
 		arg.Jenis,
 		arg.Dari,
 		arg.Sampai,
+		arg.Urut,
 		arg.Geser,
 		arg.Batas,
 	)

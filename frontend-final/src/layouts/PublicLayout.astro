@@ -25,7 +25,7 @@ const {
   noindex = false,
   kerangka = false,
 } = Astro.props;
-const LAYANAN = ['pelatihan', 'inference', 'jejak-alumni', 'perencanaan-implan-gigi', 'document-intelligence', 'splinevol'];
+const LAYANAN = ['pelatihan', 'inference', 'jejak-alumni', 'perencanaan-implan-gigi', 'document-intelligence', 'splinevol', 'audy'];
 const menuAktif = LAYANAN.includes(page) ? 'layanan' : page.replace('-detail', '');
 ---
 <!doctype html>
@@ -44,7 +44,7 @@ const menuAktif = LAYANAN.includes(page) ? 'layanan' : page.replace('-detail', '
     <main id="utama" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer sematkanPeta={page !== 'audy'} />
     <script>
       import { mountPublic } from '../public/behavior';
 

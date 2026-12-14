@@ -215,12 +215,29 @@ func TestLogBacaFilterUrutanDanHalaman(t *testing.T) {
 	if h, _ := svc.Daftar(ctx, admin.FilterLog{Page: 9, Limit: 2}); h.Page != 2 || len(h.Items) != 1 || h.Total != 3 {
 		t.Errorf("clamp halaman: %+v", h)
 	}
+	// Limit satu membuktikan pengurutan dilakukan sebelum pemotongan halaman.
+	for urut, mau := range map[string][]string{
+		"waktu_asc":      {"tambah", "hapus", "post"},
+		"waktu_desc":     {"hapus", "post", "tambah"},
+		"username_asc":   {"hapus", "tambah", "post"},
+		"username_desc":  {"post", "hapus", "tambah"},
+		"aktivitas_asc":  {"post", "tambah", "hapus"},
+		"aktivitas_desc": {"hapus", "tambah", "post"},
+	} {
+		for i, aksi := range mau {
+			h, err := svc.Daftar(ctx, admin.FilterLog{Urut: urut, Page: i + 1, Limit: 1})
+			if err != nil || len(h.Items) != 1 || h.Items[0].Aksi != aksi {
+				t.Errorf("%s halaman %d: ingin %s, dapat %+v %v", urut, i+1, aksi, h, err)
+			}
+		}
+	}
 	// validasi
 	for nama, f := range map[string]admin.FilterLog{
 		"jenis salah":         {Jenis: "post"},
 		"tanggal salah":       {Dari: "kemarin"},
 		"tanggal mustahil":    {Dari: "2026-02-30"},
 		"dari setelah sampai": {Dari: "2026-11-12", Sampai: "2026-11-10"},
+		"urut salah":         {Urut: "modul_asc"},
 	} {
 		if _, err := svc.Daftar(ctx, f); err == nil {
 			t.Errorf("%s: seharusnya ditolak", nama)

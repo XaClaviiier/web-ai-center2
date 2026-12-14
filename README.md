@@ -1,6 +1,6 @@
 # UBAYA AI Center
 
-Situs web UBAYA AI Center: halaman publik (beranda, berita, dokumentasi, tim, tentang kami, layanan, dan tiga demo konsep) beserta admin untuk mengelola konten (berita, dokumentasi, testimoni, tim) dan melihat Log Aktivitas. Satu server Go menyajikan frontend statis, API, dan gambar dari satu origin (tanpa CORS).
+Situs web UBAYA AI Center: halaman publik (beranda, berita, dokumentasi, tim, tentang kami, layanan, dan lima demo portofolio) beserta admin untuk mengelola konten (berita, dokumentasi, testimoni, tim) dan melihat Log Aktivitas. Satu server Go menyajikan frontend statis, API, dan gambar dari satu origin (tanpa CORS).
 
 ## Cara kerja singkat
 

@@ -35,14 +35,14 @@ func siapkanLog(t *testing.T) (lingkunganAuth, *logPalsu) {
 func TestAdminLogDaftarBentukDanFilter(t *testing.T) {
 	e, l := siapkanLog(t)
 	id, _ := loginBerhasil(t, e)
-	rec := kirimAdmin(t, e.h, id, "", "GET", "/api/admin/log-aktivitas?page=2&limit=5&username=%20admin.dev%20&jenis=ubah&dari=2026-11-01&sampai=2026-11-12", "")
+	rec := kirimAdmin(t, e.h, id, "", "GET", "/api/admin/log-aktivitas?page=2&limit=5&username=%20admin.dev%20&jenis=ubah&dari=2026-11-01&sampai=2026-11-12&urut=aktivitas_asc", "")
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status %d: %s", rec.Code, rec.Body)
 	}
 	if rec.Header().Get("Cache-Control") != "no-store" {
 		t.Errorf("log admin harus no-store: %q", rec.Header().Get("Cache-Control"))
 	}
-	want := admin.FilterLog{Page: 2, Limit: 5, Username: "admin.dev", Jenis: "ubah", Dari: "2026-11-01", Sampai: "2026-11-12"}
+	want := admin.FilterLog{Page: 2, Limit: 5, Username: "admin.dev", Jenis: "ubah", Dari: "2026-11-01", Sampai: "2026-11-12", Urut: "aktivitas_asc"}
 	if l.f != want {
 		t.Errorf("filter salah: %+v", l.f)
 	}

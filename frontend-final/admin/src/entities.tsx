@@ -90,7 +90,7 @@ export const ENTITAS: Record<Entity, EntityDef> = {
     kolom: [
       { label: 'Foto', isi: (t) => <Avatar nama={t.nama ?? ''} foto={t.foto} /> },
       { label: 'Nama', utama: true, isi: (t) => t.nama },
-      { label: 'Posisi', isi: (t) => t.posisi },
+      { label: 'Jabatan/Status', isi: (t) => t.posisi },
       { label: 'Teks', isi: (t) => Format.potongan(t.teks, 80) },
     ],
   },

@@ -466,7 +466,7 @@ export default function DocNext() {
         </div>
       </header>
       <section className="bagian wadah" aria-labelledby="dn-j-masalah">
-        <h2 id="dn-j-masalah">Satu transaksi, banyak dokumen untuk diperiksa.</h2>
+        <h2 id="dn-j-masalah">Satu transaksi, banyak dokumen untuk diperiksa</h2>
         <ul className="alur">
           {D.masalah.map((m) => (
             <li key={m.judul}>
@@ -478,12 +478,12 @@ export default function DocNext() {
       </section>
       <section className="bagian bagian--muda dn-demo" id="demo" aria-labelledby="dn-j-demo">
         <div className="wadah">
-          <h2 id="dn-j-demo">Telusuri tiga contoh transaksi.</h2>
+          <h2 id="dn-j-demo">Telusuri tiga contoh transaksi</h2>
           <RuangKerja />
         </div>
       </section>
       <section className="bagian wadah" aria-labelledby="dn-j-lapisan">
-        <h2 id="dn-j-lapisan">Peran AI, Aturan Bisnis, dan Peninjau.</h2>
+        <h2 id="dn-j-lapisan">Peran AI, Aturan Bisnis, dan Peninjau</h2>
         {D.lapisan.pengantar.map((t) => <p key={t} className="bagian__sub">{t}</p>)}
         <div className="dn-tiga">
           {D.lapisan.kelompok.map((k) => (
@@ -499,7 +499,7 @@ export default function DocNext() {
       </section>
       <section className="bagian bagian--muda" aria-labelledby="dn-j-penerapan">
         <div className="wadah">
-          <h2 id="dn-j-penerapan">Satu Pendekatan, Berbagai Kebutuhan Dokumen.</h2>
+          <h2 id="dn-j-penerapan">Satu Pendekatan, Berbagai Kebutuhan Dokumen</h2>
           <p className="bagian__sub">{D.penerapan.teks}</p>
           <ul className="dn-contoh">
             {D.penerapan.contoh.map((c) => <li key={c}>{c}</li>)}
@@ -508,7 +508,7 @@ export default function DocNext() {
         </div>
       </section>
       <section className="bagian wadah" aria-labelledby="dn-j-deploy">
-        <h2 id="dn-j-deploy">AI yang Dapat Dirancang untuk Infrastruktur Internal Perusahaan.</h2>
+        <h2 id="dn-j-deploy">AI yang Dapat Dirancang untuk Infrastruktur Internal Perusahaan</h2>
         <p className="bagian__sub">{p.teks}</p>
         <figure className="dn-alur">
           <ol>
@@ -533,8 +533,8 @@ export default function DocNext() {
         <p className="teks-sekunder">{p.catatan}</p>
       </section>
       <section className="bagian bagian--muda" aria-labelledby="dn-j-batasan">
-        <div className="wadah">
-          <h2 id="dn-j-batasan">Batasan demo.</h2>
+        <div className="wadah demo-editorial">
+          <h2 id="dn-j-batasan">Batasan demo</h2>
           <ul className="dn-daftar">
             {D.batasan.map((b) => <li key={b}>{b}</li>)}
           </ul>

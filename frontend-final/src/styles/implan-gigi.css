@@ -19,6 +19,7 @@
 .ig-kepala__sub { max-width: 46rem; font-size: var(--teks-besar); color: var(--warna-teks-sekunder); }
 .ig-label { display: flex; flex-wrap: wrap; gap: var(--jarak-2); }
 .ig-kepala .banner { width: 100%; font-size: var(--teks-kecil); }
+.demo-sumber { max-width: var(--lebar-baca); font-size: var(--teks-kecil); color: var(--warna-teks-sekunder); }
 
 /* Demo */
 .ig-demo { scroll-margin-top: 4.5rem; }

@@ -7,6 +7,14 @@ import { api } from '../../src/api/api';
 import { ENTITAS } from './entities';
 import { is401, useAdmin, useTitle, type ConfirmOptions } from './context';
 import Shell from './Shell';
+import { Format } from '../../src/shared/format';
+import SortHeader, { type ArahUrut } from './SortHeader';
+
+type KolomUrut = 'tanggal' | 'status';
+function nilaiUrut(item: Item, kolom: KolomUrut): number {
+  if (kolom === 'status') return item.status === 'draft' ? 0 : 1;
+  return Format.parseTanggal(item.tanggalPublikasi)?.getTime() ?? Date.parse(item.tanggalPublikasi ?? '');
+}
 
 const LABEL_STATUS: Record<Status, string> = { draft: 'Draft', posted: 'Posted' };
 
@@ -27,8 +35,8 @@ export default function ListPage({ sumber, trash }: { sumber: Entity; trash: boo
   const tambah = (
     <Button asChild variant="utama">
       <a href={`#/${sumber}/baru`}>
-        <Icon name="tambah" size={18} />
         {`Tambah ${e.nama}`}
+        <Icon name="tambah" size={18} />
       </a>
     </Button>
   );
@@ -53,7 +61,7 @@ export default function ListPage({ sumber, trash }: { sumber: Entity; trash: boo
       ? <State title="Trash kosong" text="Tidak ada item di trash." />
       : <State title={`Belum ada ${e.nama}`} text="Data yang ditambahkan akan tampil di sini." action={tambah} />;
   } else {
-    isi = <Tabel sumber={sumber} items={daftar.data.items} trash={trash} muat={muat} />;
+    isi = <Tabel key={`${sumber}:${trash}`} sumber={sumber} items={daftar.data.items} trash={trash} muat={muat} />;
   }
 
   return (
@@ -77,6 +85,15 @@ export default function ListPage({ sumber, trash }: { sumber: Entity; trash: boo
 function Tabel({ sumber, items, trash, muat }: { sumber: Entity; items: Item[]; trash: boolean; muat: () => void }) {
   const e = ENTITAS[sumber];
   const kolomStatus = e.status && !trash;
+  const [urut, setUrut] = useState<{ kolom: KolomUrut; arah: ArahUrut }>();
+  const baris = urut ? items.toSorted((a, b) => {
+    const beda = nilaiUrut(a, urut.kolom) - nilaiUrut(b, urut.kolom);
+    return (beda || a.id - b.id) * (urut.arah === 'asc' ? 1 : -1);
+  }) : items;
+  const kepala = (label: string, kolom: KolomUrut) => (
+    <SortHeader key={kolom} label={label} arah={urut?.kolom === kolom ? urut.arah : undefined}
+      onClick={() => setUrut({ kolom, arah: urut?.kolom === kolom && urut.arah === 'asc' ? 'desc' : 'asc' })} />
+  );
   const judulTabel = `${trash ? 'Trash' : 'Daftar'} ${e.nama}`;
   // Wadah bisa difokus agar tabel lebar bisa digulir dengan keyboard.
   return (
@@ -86,13 +103,13 @@ function Tabel({ sumber, items, trash, muat }: { sumber: Entity; items: Item[]; 
         <caption className="sr-only">{judulTabel}</caption>
         <thead>
           <tr>
-            {e.kolom.map((k) => <th key={k.label} scope="col">{k.label}</th>)}
-            {kolomStatus && <th scope="col">Status</th>}
+            {e.kolom.map((k) => k.label === 'Tanggal publikasi' ? kepala(k.label, 'tanggal') : <th key={k.label} scope="col">{k.label}</th>)}
+            {kolomStatus && kepala('Status', 'status')}
             <th className="tabel__aksi" scope="col">Aksi</th>
           </tr>
         </thead>
         <tbody>
-          {items.map((b) => (
+          {baris.map((b) => (
             <tr key={b.id}>
               {e.kolom.map((k) => k.utama ? (
                 <td key={k.label} className="tabel__utama">

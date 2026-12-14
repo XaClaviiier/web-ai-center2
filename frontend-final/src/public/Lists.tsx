@@ -31,11 +31,13 @@ function Muat<T extends { items: unknown[] }>({ query, kerangka, kosong, childre
 }
 
 /* === Beranda === */
+// Judul dan tautan ada di luar island. Penanda ini menyembunyikan seluruh lembar hanya saat kueri sukses tanpa isi.
+const lembarKosong = <span hidden className="lembar__kosong" />;
 
 function HomeAlbumsIsi() {
   const query = useQuery({ queryKey: ['dokumentasi', 'beranda'], queryFn: () => api.daftarDokumentasi({ limit: 3 }) });
   return (
-    <Muat query={query} kerangka={<Loading count={3} />} kosong={<State title="Belum ada dokumentasi" text="Dokumentasi kegiatan akan tampil di sini." />}>
+    <Muat query={query} kerangka={<Loading count={3} />} kosong={lembarKosong}>
       {(data) => <div className="grid-kartu grid-kartu--tiga">{data.items.map((d) => <DocCard key={d.id} album={d} />)}</div>}
     </Muat>
   );
@@ -47,7 +49,7 @@ function HomeTestimonialsIsi() {
     <Muat
       query={query}
       kerangka={<div className="kerangka" style={{ height: '16rem' }} role="status" aria-label="Memuat data" />}
-      kosong={<State title="Belum ada testimoni" text="Testimoni akan tampil di sini." />}
+      kosong={lembarKosong}
     >
       {(data) => (
         <Carousel
@@ -73,7 +75,7 @@ function HomeTestimonialsIsi() {
 function HomeNewsIsi() {
   const query = useQuery({ queryKey: ['berita', 'beranda'], queryFn: () => api.daftarBerita({ limit: 3 }) });
   return (
-    <Muat query={query} kerangka={<Loading count={3} />} kosong={<State title="Belum ada berita" text="Berita terbaru akan tampil di sini." />}>
+    <Muat query={query} kerangka={<Loading count={3} />} kosong={lembarKosong}>
       {(data) => <div className="grid-kartu grid-kartu--tiga">{data.items.map((b) => <NewsCard key={b.id} news={b} heading="h3" />)}</div>}
     </Muat>
   );

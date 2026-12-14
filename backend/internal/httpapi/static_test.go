@@ -23,6 +23,8 @@ var rutaUji = map[string]string{
 	"/layanan/inference-solutions/jejak-alumni":            "layanan/inference-solutions/jejak-alumni/index.html",
 	"/layanan/inference-solutions/perencanaan-implan-gigi": "layanan/inference-solutions/perencanaan-implan-gigi/index.html",
 	"/layanan/inference-solutions/document-intelligence":   "layanan/inference-solutions/document-intelligence/index.html",
+	"/layanan/inference-solutions/splinevol":               "layanan/inference-solutions/splinevol/index.html",
+	"/layanan/inference-solutions/audy":                    "layanan/inference-solutions/audy/index.html",
 }
 
 // siapkanWeb membuat folder web palsu. File "rahasia.txt" ada di LUAR dir web untuk menguji traversal.

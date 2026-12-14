@@ -41,6 +41,7 @@ type FilterLog struct {
 	Username     string
 	Jenis        string
 	Dari, Sampai string
+	Urut         string
 }
 
 // ParamRepoLog adalah filter yang sudah divalidasi: rentang waktu UTC setengah terbuka [Dari, Sampai).
@@ -50,6 +51,7 @@ type ParamRepoLog struct {
 	Dari, Sampai *time.Time
 	Batas        int32
 	Geser        int64
+	Urut         string
 }
 
 // HasilLog adalah satu halaman log beserta daftar username untuk pilihan filter.
@@ -80,14 +82,19 @@ func hariJakarta(nama, s string) (time.Time, error) {
 }
 
 // Daftar memvalidasi filter lalu mengembalikan satu halaman. Nomor halaman yang melebihi halaman terakhir dibatasi
-// ke halaman terakhir (mengikuti prototipe); urutan terbaru dulu, id menurun sebagai pemutus seri.
+// ke halaman terakhir; default terbaru dulu, id sebagai pemutus seri.
 func (s LogLayanan) Daftar(ctx context.Context, f FilterLog) (HasilLog, error) {
 	switch f.Jenis {
 	case "", JenisTambah, JenisUbah, JenisHapus:
 	default:
 		return HasilLog{}, salah("Parameter jenis harus tambah, ubah, atau hapus")
 	}
-	p := ParamRepoLog{Username: f.Username, Jenis: f.Jenis}
+	switch f.Urut {
+	case "", "waktu_asc", "waktu_desc", "username_asc", "username_desc", "aktivitas_asc", "aktivitas_desc":
+	default:
+		return HasilLog{}, salah("Parameter urut tidak valid")
+	}
+	p := ParamRepoLog{Username: f.Username, Jenis: f.Jenis, Urut: f.Urut}
 	var dari, sampai time.Time
 	if f.Dari != "" {
 		t, err := hariJakarta("dari", f.Dari)
