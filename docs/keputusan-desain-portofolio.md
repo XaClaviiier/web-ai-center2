@@ -4,7 +4,7 @@ Panduan untuk menambah atau mengubah kartu di **Inference and Solutions → Jela
 
 ## Penempatan dan hierarki
 
-- Letakkan kartu di `#portofolio` pada `/layanan/inference-solutions`, bukan di Testimoni atau Beranda. Gunakan `PortfolioCard` dan `LoopCarousel`. Satu kartu menjadi satu tautan ke demo; pertahankan bidang, judul, deskripsi singkat, badge status, dan CTA **Jelajahi Demo**.
+- Letakkan kartu di `#portofolio` pada `/layanan/inference-solutions`, bukan di Testimoni atau Beranda. Gunakan `PortfolioCard` dan `LoopCarousel`. Satu kartu menjadi satu tautan ke demo; pertahankan bidang, judul, deskripsi singkat, badge status, dan CTA. CTA adalah **Coba Demo** untuk demo interaktif dan **Lihat Demo** untuk demo statis (video atau visualisasi); tetapkan lewat field `cta` pada entri.
 - Gunakan sampul konseptual bergaya situs dengan rasio 960 × 600; beri label **Ilustrasi konseptual** bila gambar bukan artefak nyata. Jangan gunakan tampilan yang menyiratkan data atau hasil penelitian asli.
 - Di halaman demo, beri pengantar singkat dan label status sebelum interaksi. Bila simulasi perlu penjelasan batas, tampilkan disclaimer sebelum kontrol pertama. Letakkan konteks tambahan, hasil terverifikasi, batasan, dan sumber setelah pengalaman utama jika pengunjung tidak membutuhkannya untuk memulai.
 

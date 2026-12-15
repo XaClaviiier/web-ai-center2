@@ -17,7 +17,7 @@ const K = konten;
         <p>{K.hero.sub}</p>
         <div class="hero__aksi">
           <LinkButton href={K.kontak.whatsapp_url} variant="terang" icon="pesan" external>Diskusikan Kebutuhan AI</LinkButton>
-          <LinkButton href="#layanan" variant="garis-terang">Lihat Layanan</LinkButton>
+          <LinkButton href="#layanan" variant="garis-terang">Pilih Layanan</LinkButton>
         </div>
       </div>
     </div>
@@ -30,7 +30,7 @@ const K = konten;
           <article class={`layanan-kartu layanan-kartu--${i ? 'gelap' : 'terang'}`}>
             <h3>{l.nama}</h3>
             <p>{l.deskripsi}</p>
-            <LinkButton href={l.href} variant={i ? 'terang' : 'utama'} icon="panah">{i ? 'Lihat Solusi AI' : 'Lihat Pelatihan'}</LinkButton>
+            <LinkButton href={l.href} variant={i ? 'terang' : 'utama'} icon="panah">{i ? 'Lihat Contoh Penerapan' : 'Lihat Pilihan Pelatihan'}</LinkButton>
           </article>
         ))}
       </div>

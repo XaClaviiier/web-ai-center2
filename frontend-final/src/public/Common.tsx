@@ -200,7 +200,7 @@ export function NewsCard({ news, heading: Heading = 'h2' }: { news: News; headin
           <time className="tanggal" dateTime={Format.parseTanggal(news.tanggalPublikasi)?.toISOString().slice(0, 10)}>{news.tanggalPublikasi}</time>
           <Heading>{news.judul}</Heading>
           <p className="teks-sekunder">{Format.potongan(news.isi)}</p>
-          <span className="tautan-panah">Lihat detail<Icon name="panah" size={18} /></span>
+          <span className="tautan-panah">Baca selengkapnya<Icon name="panah" size={18} /></span>
         </div>
       </a>
     </article>
@@ -215,7 +215,7 @@ export function DocCard({ album }: { album: Album }) {
       <div className="kartu__isi">
         <time className="tanggal">{album.tanggalPublikasi}</time>
         <h3><a className="tautan-kartu" href={href}>{album.judul}</a></h3>
-        <a className="tautan-panah" href={href} aria-label={`Lihat detail: ${album.judul}`}>Lihat detail<Icon name="panah" size={18} /></a>
+        <a className="tautan-panah" href={href} aria-label={`Lihat album: ${album.judul}`}>Lihat album<Icon name="panah" size={18} /></a>
       </div>
     </article>
   );
