@@ -5,8 +5,13 @@ Panduan untuk menambah atau mengubah kartu di **Inference and Solutions → Jela
 ## Penempatan dan hierarki
 
 - Letakkan kartu di `#portofolio` pada `/layanan/inference-solutions`, bukan di Testimoni atau Beranda. Gunakan `PortfolioCard` dan `LoopCarousel`. Satu kartu menjadi satu tautan ke demo; pertahankan bidang, judul, deskripsi singkat, badge status, dan CTA **Jelajahi Demo**.
-- Pertahankan tiga kartu terlihat pada desktop, dua pada tablet, dan satu dengan sebagian kartu berikutnya terlihat pada HP. Gunakan sampul konseptual bergaya situs dan rasio 960 × 600; beri label **Ilustrasi konseptual** bila gambar bukan artefak nyata. Jangan gunakan tampilan yang menyiratkan data atau hasil penelitian asli.
+- Gunakan sampul konseptual bergaya situs dengan rasio 960 × 600; beri label **Ilustrasi konseptual** bila gambar bukan artefak nyata. Jangan gunakan tampilan yang menyiratkan data atau hasil penelitian asli.
 - Di halaman demo, beri pengantar singkat dan label status sebelum interaksi. Bila simulasi perlu penjelasan batas, tampilkan disclaimer sebelum kontrol pertama. Letakkan konteks tambahan, hasil terverifikasi, batasan, dan sumber setelah pengalaman utama jika pengunjung tidak membutuhkannya untuk memulai.
+
+## Menambah kartu hardcode
+
+- Tambahkan satu entri di `inference.portofolio` dalam `frontend-final/src/shared/seed.json`. Urutan entri adalah urutan carousel: tambahkan di akhir kecuali ada keputusan editorial untuk mengubah urutan. Gunakan `href` unik ke halaman demo; jangan menggandakan entri untuk membuat loop.
+- Ikuti struktur entri yang sudah ada. Gunakan `PortfolioCard` dan `LoopCarousel` yang sama; jangan buat markup, CSS, atau animasi khusus untuk kartu baru. `LoopCarousel` membuat salinan untuk pengulangan berdasarkan jumlah entri, bukan jumlah kartu saat ini.
 
 ## Tata letak dan judul
 
@@ -19,8 +24,13 @@ Panduan untuk menambah atau mengubah kartu di **Inference and Solutions → Jela
 
 - Pilih interaksi yang membantu pengunjung memahami contoh: langkah terpandu untuk proses, filter untuk perbandingan, atau pilihan pertanyaan untuk percakapan. Jangan menambah kontrol yang tidak mengubah isi atau memberi kesan model sedang berjalan padahal jawabannya sudah disiapkan.
 - Pakai gerak singkat sebagai umpan balik, bukan dekorasi berulang. Pada kartu pembuka AUDY, panah bergeser saat hover dengan pointer halus dan kartu sedikit mengecil saat ditekan. Tap dan keyboard tetap berfungsi tanpa animasi; hormati `prefers-reduced-motion`.
-- Pertahankan fokus terlihat. Carousel portofolio berputar otomatis seperti desain awal dan tetap dapat digeser manual. Autoplay berhenti saat hover, fokus, atau sentuhan, dan tidak aktif pada reduced motion. Salinan kartu tidak menerima fokus. Jangan gunakan autoplay tanpa tombol jeda untuk carousel baru.
-- Autoplay portofolio adalah pengecualian untuk carousel yang sudah ada: opsi manual bertombol tidak dipakai. Carousel pertanyaan di hero Inference terpisah dan perilakunya tidak berubah. Lihat [catatan aksesibilitas di desain situs](design.md).
+
+## Perilaku carousel portofolio
+
+- Kartu pertama mulai di tengah viewport carousel. Autoplay maju satu kartu selama **5 detik** hingga pusat kartu berikutnya sejajar dengan pusat viewport, lalu diam **2 detik**. Setelah kartu terakhir, lanjut ke kartu pertama dengan arah dan ritme yang sama: tanpa gerak mundur, lompatan, atau jeda tambahan. Jangan mengubah ritme ketika menambah kartu.
+- **Desktop (≥64 rem):** satu kartu aktif di tengah dan satu kartu penuh di tiap sisi. **Tablet (48–<64 rem):** satu kartu aktif di tengah dengan sebagian kedua tetangganya terlihat. **HP (<48 rem):** kartu aktif selebar 85% viewport carousel; kartu tetangga mengintip di kedua sisi. Swipe di layar sentuh juga berhenti di tengah kartu.
+- Jaga fokus terlihat. Autoplay berhenti saat hover, fokus, sentuhan, atau carousel di luar layar. Saat `prefers-reduced-motion` aktif, tidak ada autoplay; pengguna tetap bisa menggeser manual. Salinan untuk loop bersifat `inert` dan disembunyikan dari teknologi bantu.
+- Carousel portofolio yang sudah ada tidak memiliki tombol Sebelumnya/Berikutnya atau tombol jeda; ini pengecualian yang dicatat di [desain situs](design.md), bukan pola untuk carousel baru. Carousel pertanyaan di hero Inference terpisah dan tidak ikut berubah.
 
 ## Sumber dan batas publikasi
 
@@ -32,6 +42,7 @@ Panduan untuk menambah atau mengubah kartu di **Inference and Solutions → Jela
 
 1. Catat tujuan demo, audiens, satu interaksi utama, status simulasi, dan sumber klaim.
 2. Cek kartu dan demo pada **375, 768, dan 1440 px**. Pastikan judul dan baris teks tidak terpotong, tidak ada overflow horizontal, elemen yang terkait berdekatan, dan sisi kosong tidak diisi dengan melebarkan paragraf.
+   Setelah menambah kartu, cek satu putaran penuh: kartu baru muncul sesuai urutan, setiap kartu berhenti di tengah, dan perpindahan dari kartu terakhir ke pertama tetap mulus.
 3. Uji tindakan utama dengan keyboard dan sentuh, termasuk fokus setelah perubahan tampilan serta reduced motion. Periksa rute kartu dan tautan kembali ke portofolio.
 4. Untuk perubahan yang akan disajikan Go, perbarui paket `web/` melalui alur build proyek dan uji rute, aset, serta CSP. Tes dev server saja tidak membuktikan paket Go sudah diperbarui.
 5. Jika keputusan bersama berubah, perbarui dokumen ini. Jika perubahan hanya berlaku untuk satu demo, catat di [desain situs](design.md) dan perbarui [persyaratan](requirement.md) bila perilaku atau batas klaim ikut berubah.

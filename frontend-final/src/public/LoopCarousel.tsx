@@ -1,8 +1,8 @@
-/* Carousel loop tanpa akhir: geser ke kartu berikutnya selama 5 detik, diam 2 detik, ulangi.
-   Kontainer scroll native (swipe dan scroll manual tetap jalan); set kartu digandakan dan posisi
-   dipindah tepat satu set saat melewati batas, sehingga loop tidak terlihat reset. Gerak otomatis
-   berhenti saat hover, fokus keyboard, sentuhan, tab tersembunyi, atau di luar layar;
-   reduced motion tidak menggerakkan otomatis. */
+/* Carousel loop tanpa akhir: geser sampai kartu berikutnya tepat di tengah selama 5 detik, diam 2 detik, ulangi.
+   Setelah kartu terakhir, gerak berlanjut ke kartu pertama tanpa mundur. Kontainer scroll native (swipe dan
+   scroll manual tetap jalan); set kartu digandakan dan posisi dipindah tepat satu set saat melewati batas,
+   sehingga loop tidak terlihat reset. Gerak otomatis berhenti saat hover, fokus keyboard, sentuhan,
+   tab tersembunyi, atau di luar layar; reduced motion tidak menggerakkan otomatis. */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { konten } from '../shared/content';
 import { PortfolioCard } from './Common';
@@ -45,16 +45,17 @@ export default function LoopCarousel({ items, label }: { items: LoopItem[]; labe
   // `geser`: selisih posisi visual terhadap scrollLeft selama gerak otomatis (transform sub-piksel).
   const waktu = useRef({ fase: 'gerak' as 'gerak' | 'diam', jalan: 0, awal: 0, tujuan: 0, siap: false, manual: false, posisiKita: -1, lebar: 0, geser: 0 });
 
-  /** Posisi awal tiap kartu salinan pertama dan lebar satu set, dari tata letak aktual. */
+  /** Titik scroll yang menaruh tiap kartu salinan pertama di tengah viewport, dan lebar satu set, dari tata letak aktual. */
   const ukur = useCallback(() => {
     const t = track.current;
-    if (!t || !loop) return null;
-    const anak = Array.from(t.children as HTMLCollectionOf<HTMLElement>, (el) => el.offsetLeft);
-    const dasar = anak[0];
-    const awalSet2 = anak[items.length];
+    const el = viewport.current;
+    if (!t || !el || !loop) return null;
+    const kartu = Array.from(t.children as HTMLCollectionOf<HTMLElement>);
+    const dasar = kartu[0]?.offsetLeft;
+    const awalSet2 = kartu[items.length]?.offsetLeft;
     if (dasar === undefined || awalSet2 === undefined) return null;
     const lebarSet = awalSet2 - dasar;
-    const titik = anak.slice(0, items.length).map((x) => x - dasar);
+    const titik = kartu.slice(0, items.length).map((k) => k.offsetLeft - dasar - (el.clientWidth - k.offsetWidth) / 2);
     return { lebarSet, titik };
   }, [items.length, loop]);
 
@@ -110,16 +111,16 @@ export default function LoopCarousel({ items, label }: { items: LoopItem[]; labe
       if (butuh !== salinan) setSalinan(butuh);
       const w = waktu.current;
       if (!w.siap) {
-        geserKe(el, 2 * u.lebarSet);
+        geserKe(el, 2 * u.lebarSet + (u.titik[0] ?? 0));
         w.siap = true;
         w.lebar = el.clientWidth;
       } else if (el.clientWidth !== w.lebar) {
         komit(el);
         w.lebar = el.clientWidth;
-        // Ukuran berubah: kembali ke titik kartu terdekat agar siklus tetap sejajar.
-        const x = el.scrollLeft;
-        const relatif = ((x % u.lebarSet) + u.lebarSet) % u.lebarSet;
-        const dekat = u.titik.reduce((a, b) => (Math.abs(b - relatif) < Math.abs(a - relatif) ? b : a), 0);
+        // Ukuran berubah: kembali ke titik kartu terdekat agar kartu aktif tetap di tengah.
+        const relatif = el.scrollLeft - 2 * u.lebarSet;
+        const calon = u.titik.flatMap((p) => [p - u.lebarSet, p, p + u.lebarSet]);
+        const dekat = calon.reduce((a, b) => (Math.abs(b - relatif) < Math.abs(a - relatif) ? b : a));
         geserKe(el, 2 * u.lebarSet + dekat);
         w.fase = 'diam';
         w.jalan = 0;
