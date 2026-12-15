@@ -9,6 +9,7 @@ import { is401, useAdmin, useTitle, type ConfirmOptions } from './context';
 import Shell from './Shell';
 import { Format } from '../../src/shared/format';
 import SortHeader, { type ArahUrut } from './SortHeader';
+import ScrollableTable from './ScrollableTable';
 
 type KolomUrut = 'tanggal' | 'status';
 function nilaiUrut(item: Item, kolom: KolomUrut): number {
@@ -95,10 +96,9 @@ function Tabel({ sumber, items, trash, muat }: { sumber: Entity; items: Item[]; 
       onClick={() => setUrut({ kolom, arah: urut?.kolom === kolom && urut.arah === 'asc' ? 'desc' : 'asc' })} />
   );
   const judulTabel = `${trash ? 'Trash' : 'Daftar'} ${e.nama}`;
-  // Wadah bisa difokus agar tabel lebar bisa digulir dengan keyboard.
+  const dapatDiurutkan = kolomStatus || e.kolom.some((k) => k.label === 'Tanggal publikasi');
   return (
-    <div className="tabel-wadah" role="region" tabIndex={0} aria-label={judulTabel}>
-      <p className="tabel-petunjuk">Geser tabel ke samping untuk melihat seluruh kolom dan tindakan.</p>
+    <ScrollableTable label={judulTabel} sortable={dapatDiurutkan}>
       <table className="tabel">
         <caption className="sr-only">{judulTabel}</caption>
         <thead>
@@ -136,7 +136,7 @@ function Tabel({ sumber, items, trash, muat }: { sumber: Entity; items: Item[]; 
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollableTable>
   );
 }
 

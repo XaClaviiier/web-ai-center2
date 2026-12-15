@@ -3,6 +3,7 @@ import type { Entity, Image, Item } from '../../src/shared/types';
 import type { IconName } from '../../src/shared/ui';
 import { Format } from '../../src/shared/format';
 import { image } from '../../src/shared/content';
+import GambarKosong from './GambarKosong';
 
 // Batas judul konten (spasi dihitung, nilai di-trim). Salinan di src/api/api.ts.
 const MAKS_JUDUL = 70;
@@ -37,16 +38,18 @@ export function daftarGambar(b: Item | null): Image[] {
   return Array.isArray(gambar) ? gambar : [];
 }
 
+/** Thumbnail tabel; kosong atau gagal dimuat tampil template gambar. */
 function Thumb({ gambar, potret = false }: { gambar: string | null | undefined; potret?: boolean }) {
-  return gambar ? <img className={potret ? 'thumb thumb--potret' : 'thumb'} src={image(gambar)} alt="" /> : null;
+  const [gagal, setGagal] = useState(false);
+  const kelas = potret ? 'thumb thumb--potret' : 'thumb';
+  if (!gambar || gagal) return <GambarKosong className={kelas} jenis={potret ? 'orang' : 'gambar'} label="Belum ada gambar" />;
+  return <img className={kelas} src={image(gambar)} alt="" onError={() => setGagal(true)} />;
 }
 
-/** Thumbnail bulat; tanpa foto atau gambar gagal dimuat tampil inisial. */
+/** Thumbnail bulat; tanpa foto atau gambar gagal dimuat tampil template orang. */
 function Avatar({ nama, foto }: { nama: string; foto: string | null | undefined }) {
   const [gagal, setGagal] = useState(false);
-  if (!foto || gagal) {
-    return <span className="avatar avatar--inisial" role="img" aria-label={`Tanpa foto: ${nama}`}>{Format.inisial(nama)}</span>;
-  }
+  if (!foto || gagal) return <GambarKosong className="avatar" jenis="orang" label={`Tanpa foto: ${nama}`} />;
   return <img className="avatar" src={image(foto)} alt={`Foto ${nama}`} loading="lazy" width={44} height={44} onError={() => setGagal(true)} />;
 }
 

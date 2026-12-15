@@ -5,6 +5,7 @@ import { ConfirmDialog } from '../../src/components/ui/alert-dialog';
 import { Button } from '../../src/components/ui/button';
 import { errorMessage, Icon, State } from '../../src/shared/ui';
 import { api } from '../../src/api/api';
+import QueryProvider from '../../src/shared/QueryProvider';
 import { AdminContext, is401, PESAN_TANPA_PERUBAHAN, URL_LOGIN, type Admin, type ConfirmOptions, type FormGuard } from './context';
 import { Layar } from './Layar';
 import { ENTITAS, isEntity } from './entities';
@@ -189,27 +190,29 @@ export default function App() {
   }
 
   return (
-    <AdminContext value={admin}>
-      {isi}
-      <div className="toast-wadah" role="status" aria-live="polite">
-        {toasts.map((t) => (
-          <div key={t.id} className={t.galat ? 'toast toast--galat' : 'toast'}>
-            <Icon name={t.galat ? 'peringatan' : 'cek'} size={18} />
-            <span>{t.pesan}</span>
-          </div>
-        ))}
-      </div>
-      {dialog && (
-        <ConfirmDialog
-          open
-          title={dialog.opsi.judul}
-          text={dialog.opsi.teks}
-          confirmLabel={dialog.opsi.labelYa}
-          variant={dialog.opsi.varianYa}
-          cancelLabel={dialog.opsi.labelTidak}
-          onAnswer={dialog.jawab}
-        />
-      )}
-    </AdminContext>
+    <QueryProvider>
+      <AdminContext value={admin}>
+        {isi}
+        <div className="toast-wadah" role="status" aria-live="polite">
+          {toasts.map((t) => (
+            <div key={t.id} className={t.galat ? 'toast toast--galat' : 'toast'}>
+              <Icon name={t.galat ? 'peringatan' : 'cek'} size={18} />
+              <span>{t.pesan}</span>
+            </div>
+          ))}
+        </div>
+        {dialog && (
+          <ConfirmDialog
+            open
+            title={dialog.opsi.judul}
+            text={dialog.opsi.teks}
+            confirmLabel={dialog.opsi.labelYa}
+            variant={dialog.opsi.varianYa}
+            cancelLabel={dialog.opsi.labelTidak}
+            onAnswer={dialog.jawab}
+          />
+        )}
+      </AdminContext>
+    </QueryProvider>
   );
 }

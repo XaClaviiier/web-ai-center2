@@ -4,7 +4,7 @@ Panduan untuk menambah atau mengubah kartu di **Inference and Solutions → Jela
 
 ## Penempatan dan hierarki
 
-- Letakkan kartu di `#portofolio` pada `/layanan/inference-solutions`, bukan di Testimoni atau Beranda. Gunakan `PortfolioCard` dan `LoopCarousel` yang sudah ada. Satu kartu menjadi satu tautan ke demo; pertahankan bidang, judul, deskripsi singkat, badge status, dan CTA **Jelajahi Demo**.
+- Letakkan kartu di `#portofolio` pada `/layanan/inference-solutions`, bukan di Testimoni atau Beranda. Gunakan `PortfolioCard` dan `LoopCarousel`. Satu kartu menjadi satu tautan ke demo; pertahankan bidang, judul, deskripsi singkat, badge status, dan CTA **Jelajahi Demo**.
 - Pertahankan tiga kartu terlihat pada desktop, dua pada tablet, dan satu dengan sebagian kartu berikutnya terlihat pada HP. Gunakan sampul konseptual bergaya situs dan rasio 960 × 600; beri label **Ilustrasi konseptual** bila gambar bukan artefak nyata. Jangan gunakan tampilan yang menyiratkan data atau hasil penelitian asli.
 - Di halaman demo, beri pengantar singkat dan label status sebelum interaksi. Bila simulasi perlu penjelasan batas, tampilkan disclaimer sebelum kontrol pertama. Letakkan konteks tambahan, hasil terverifikasi, batasan, dan sumber setelah pengalaman utama jika pengunjung tidak membutuhkannya untuk memulai.
 
@@ -19,7 +19,8 @@ Panduan untuk menambah atau mengubah kartu di **Inference and Solutions → Jela
 
 - Pilih interaksi yang membantu pengunjung memahami contoh: langkah terpandu untuk proses, filter untuk perbandingan, atau pilihan pertanyaan untuk percakapan. Jangan menambah kontrol yang tidak mengubah isi atau memberi kesan model sedang berjalan padahal jawabannya sudah disiapkan.
 - Pakai gerak singkat sebagai umpan balik, bukan dekorasi berulang. Pada kartu pembuka AUDY, panah bergeser saat hover dengan pointer halus dan kartu sedikit mengecil saat ditekan. Tap dan keyboard tetap berfungsi tanpa animasi; hormati `prefers-reduced-motion`.
-- Pertahankan fokus terlihat dan urutan keyboard mengikuti urutan baca. Jika kontrol yang baru dipilih hilang, pindahkan fokus ke hasil yang relevan. Pada carousel, salinan kartu tidak boleh menerima fokus; pertahankan navigasi manual. Jangan jadikan autoplay tanpa kontrol jeda sebagai pola untuk komponen baru.
+- Pertahankan fokus terlihat. Carousel portofolio berputar otomatis seperti desain awal dan tetap dapat digeser manual. Autoplay berhenti saat hover, fokus, atau sentuhan, dan tidak aktif pada reduced motion. Salinan kartu tidak menerima fokus. Jangan gunakan autoplay tanpa tombol jeda untuk carousel baru.
+- Autoplay portofolio adalah pengecualian untuk carousel yang sudah ada: opsi manual bertombol tidak dipakai. Carousel pertanyaan di hero Inference terpisah dan perilakunya tidak berubah. Lihat [catatan aksesibilitas di desain situs](design.md).
 
 ## Sumber dan batas publikasi
 

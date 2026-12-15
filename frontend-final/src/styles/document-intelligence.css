@@ -38,7 +38,7 @@
 /* Pratinjau dokumen */
 .dn-dok { display: grid; gap: var(--jarak-4); padding: var(--jarak-5); background: var(--warna-putih); border: 1px solid var(--warna-garis); border-radius: var(--radius-kecil); font-size: .9375rem; overflow-wrap: anywhere; }
 .dn-dok__kepala { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--jarak-2) var(--jarak-4); padding-bottom: var(--jarak-3); border-bottom: 2px solid var(--warna-navy); }
-.dn-dok__kepala h4 { font: 700 var(--teks-besar)/1.2 var(--font-data); letter-spacing: 0; }
+.dn-dok__judul { margin: 0; font: 700 var(--teks-besar)/1.2 var(--font-data); letter-spacing: 0; }
 .dn-dok__meta { display: grid; gap: var(--jarak-2) var(--jarak-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin: 0; }
 .dn-dok__meta dt { color: var(--warna-teks-sekunder); }
 .dn-dok__meta dd { margin: 0; font-weight: 500; }

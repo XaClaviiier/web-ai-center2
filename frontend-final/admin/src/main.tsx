@@ -5,10 +5,8 @@ import '../../src/styles/components.css';
 import '../../src/styles/kalender.css';
 import '../../src/styles/admin.css';
 import '../../src/styles/tailwind.css';
-import QueryProvider from '../../src/shared/QueryProvider';
 import { errorMessage } from '../../src/shared/ui';
 import { api } from '../../src/api/api';
-import App from './App';
 import { URL_LOGIN } from './context';
 import { LayarGagalMuat, LayarGalatMasuk } from './Layar';
 
@@ -39,10 +37,12 @@ if (galat !== null) {
       location.replace(URL_LOGIN);
       return;
     }
-    root.render(
-      <QueryProvider>
-        <App />
-      </QueryProvider>,
-    );
+    // Impor statis akan mengunduh kode pengelolaan konten sebelum pemeriksaan sesi.
+    try {
+      const { default: App } = await import('./App');
+      root.render(<App />);
+    } catch (g) {
+      root.render(<LayarGagalMuat pesan={errorMessage(g)} />);
+    }
   })();
 }

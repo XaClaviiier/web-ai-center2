@@ -4,6 +4,7 @@ import { image } from '../../src/shared/content';
 import { Button } from '../../src/components/ui/button';
 import type { FieldDef } from './entities';
 import Calendar from './Calendar';
+import GambarKosong from './GambarKosong';
 
 export type FieldValue = string | string[] | null;
 
@@ -173,7 +174,7 @@ export function ImageField({ f, value, galat, bacaSaja, daftarkan, tampilGalat, 
       <label htmlFor={id}><Judul f={f} /></label>
       <div className="unggah">
         <div className="unggah__pratinjau">
-          {value ? <img src={image(value)} alt="Pratinjau gambar" /> : <span className="teks-sekunder">Belum ada gambar</span>}
+          {value ? <img src={image(value)} alt="Pratinjau gambar" /> : <GambarKosong className="unggah__kosong" jenis={f.nama === 'foto' ? 'orang' : 'gambar'} label="Belum ada gambar" />}
           {!f.wajib && value && !bacaSaja && (
             <Button
               variant="bahaya"
@@ -245,6 +246,7 @@ export function GalleryField({ f, value, galat, bacaSaja, daftarkan, tampilGalat
   return (
     <div className="field">
       <label htmlFor={id}><Judul f={f} /></label>
+      {value.length === 0 && <GambarKosong className="unggah__kosong" label="Belum ada gambar" />}
       <ol className="galeri-admin">
         {value.map((key, i) => (
           <li key={`${i}-${key}`}>

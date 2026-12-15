@@ -14,7 +14,7 @@ Dokumen aktif. Riwayat perencanaan awal (`00-detail-rencana-web.md`, `01-kontrak
 
 ## Pengurutan tabel admin
 
-Klik header kolom untuk mengurutkan dan klik lagi untuk membalik arah. Berita dan Dokumentasi mendukung Tanggal publikasi serta Status (Draft sebelum Posted saat naik); Trash keduanya hanya mengurutkan Tanggal publikasi karena kolom Status tidak tampil. Testimoni hanya mengurutkan Status dan header Posisi tampil sebagai “Jabatan/Status” (label form tetap Posisi); Trash Testimoni tanpa pengurutan. Log Aktivitas mendukung Tanggal & Waktu, Username, dan teks Aktivitas; pengurutan berlaku sebelum pagination, mempertahankan filter aktif, dan kembali ke halaman pertama saat kolom atau arah berubah. Default Log tetap terbaru dahulu. Panah kolom aktif berwarna hijau; kolom lain pudar. Fokus keyboard ditandai garis bawah biru, tanpa kotak sorot.
+Klik header kolom untuk mengurutkan dan klik lagi untuk membalik arah. Berita dan Dokumentasi mendukung Tanggal publikasi serta Status (Draft sebelum Posted saat naik); Trash keduanya hanya mengurutkan Tanggal publikasi karena kolom Status tidak tampil. Testimoni hanya mengurutkan Status dan header Posisi tampil sebagai “Jabatan/Status” (label form tetap Posisi); Trash Testimoni tanpa pengurutan. Log Aktivitas mendukung Tanggal & Waktu, Username, dan teks Aktivitas; pengurutan berlaku sebelum pagination, mempertahankan filter aktif, dan kembali ke halaman pertama saat kolom atau arah berubah. Default Log tetap terbaru dahulu. Semua panah pengurutan berwarna hijau sejak awal, termasuk pada kolom yang tidak dipilih. Fokus keyboard ditandai garis bawah biru, tanpa kotak sorot.
 
 ## Keputusan khusus prototype - 10 November 2026
 
@@ -146,7 +146,7 @@ Portofolio menampilkan lima kartu dalam carousel horizontal: JejakAlumni, Perenc
 * Hasil dilaporkan sebagai hasil pada 50 sampel (30 telur, 10 lemon, 10 jeruk), dibandingkan dengan water displacement. Batasan wajib tampil: hanya objek aksi-simetris, perlu pencahayaan stabil, dan penerapan grading otomatis masih rencana lanjutan.
 * Ilustrasi berupa bentuk lemon sintetis, bukan citra penelitian. Kurva pada tahap Interpolasi Cubic Spline dihitung sebagai natural cubic spline dari titik contoh; tidak ada perhitungan volume sampel.
 * Tidak boleh ada klaim akurasi di luar artikel, penghargaan, identitas klien, atau testimoni.
-* Tombol "Tonton Video Demo" (juga pada Implan Gigi, menggantikan "Buka Aplikasi Demo"; keterangan kecil di bawahnya dihapus) belum memiliki tautan: `video_url` dan `aplikasi_url` masih `#` sampai video tersedia. \[terbuka\]
+* Tombol "Tonton Video Demo" (juga pada Implan Gigi, menggantikan "Buka Aplikasi Demo"; keterangan kecil di bawahnya dihapus) membuka video YouTube di tab baru. SplineVol: `video_url` = https://youtu.be/gbCSdxrcsI8. Perencanaan Implan Gigi (smartImplant): `aplikasi_url` = https://youtu.be/jD1c6Fmd96c.
 * Tangkapan layar GUI pada bagian perangkat juga dimuat di artikel (hak cipta Elsevier); izin penulis perlu dipastikan. \[terbuka\]
 
 **Demo AUDY** di `/layanan/inference-solutions/audy` (`noindex`) berstatus “Demo Penelitian · Simulasi Interaktif”. Kartu kelima ini hanya ada di portofolio Inference, bukan di Testimoni.

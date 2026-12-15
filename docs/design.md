@@ -1,8 +1,16 @@
 # Design — UBAYA AI Center CMS
 
+## Template gambar kosong admin — Desember 2026
+
+Semua tempat gambar di admin yang belum terisi atau gagal dimuat memakai template `GambarKosong`: bidang biru muda (`--warna-langit-muda`, di tabel `--warna-langit`), garis putus-putus tipis, dan ikon garis biru. Ini berlaku untuk thumbnail tabel Berita, Dokumentasi, dan Tim, avatar Testimoni, pratinjau input Gambar/Foto, serta galeri Dokumentasi kosong. Ikon pemandangan dipakai untuk gambar konten dan ikon orang untuk foto (Testimoni, Tim). Bidang kosong tidak boleh berupa blok gelap atau navy; label aksesibel tetap “Belum ada gambar” atau “Tanpa foto: [nama]”. Situs publik tetap menampilkan inisial bila testimoni tanpa foto.
+
 ## Pengurutan tabel admin — Desember 2026
 
-Header kolom yang bisa diurutkan berupa tombol teks dengan chevron di kanannya. Klik, Enter, atau Spasi membalik arah naik dan turun, dan `aria-sort` diperbarui. Chevron kolom aktif memakai `--warna-hijau` (#0C7C6C): mengarah ke atas saat naik dan ke bawah saat turun. Chevron kolom lain abu-abu pudar tanpa sorot. Klik mouse tidak menggambar kotak; fokus keyboard (`:focus-visible`) ditandai garis bawah biru 2 px. Kolom yang bisa diurutkan: Berita dan Dokumentasi pada Tanggal publikasi dan Status (Trash: Tanggal publikasi saja); Testimoni pada Status saja, dengan header Posisi tampil sebagai “Jabatan/Status” (label form tetap Posisi) dan Trash tanpa pengurutan; Log Aktivitas pada Tanggal & Waktu, Aktivitas, dan Username. Tabel Tim tidak bisa diurutkan.
+Header kolom yang bisa diurutkan berupa tombol teks dengan chevron hijau pada semua kolom yang dapat diurutkan. Klik, Enter, atau Spasi membalik arah naik dan turun, dan `aria-sort` diperbarui. Klik mouse tidak menggambar kotak; fokus keyboard ditandai garis bawah biru 2 px, atau garis bawah warna sistem ketika forced colors aktif. Kolom yang bisa diurutkan: Berita dan Dokumentasi pada Tanggal publikasi dan Status (Trash: Tanggal publikasi saja); Testimoni pada Status saja, dengan header Posisi tampil sebagai “Jabatan/Status” (label form tetap Posisi) dan Trash tanpa pengurutan; Log Aktivitas pada Tanggal & Waktu, Aktivitas, dan Username. Tabel Tim tidak bisa diurutkan.
+
+Header yang sedang mengurutkan memakai label lebih tebal dan gelap; warna panah tetap sama. Tombol urut setinggi minimal 44 px. Petunjuk geser tampil di atas tabel ketika lebar tabel melebihi wadahnya, termasuk pada tablet, dan tetap terlihat saat tabel digeser.
+
+Bootstrap admin memeriksa sesi sebelum memuat bundel layar pengelolaan. Pengunjung tanpa sesi diarahkan ke Keycloak tanpa mengunduh kode daftar, form, atau Log Aktivitas.
 
 ## Log Aktivitas admin — 11 November 2026
 
@@ -153,11 +161,15 @@ Kartu IT Service Management dan Data Science memakai SVG line-art dekoratif sebe
 
 Carousel hero memakai tanda kutip tipografis “…” pada empat pertanyaan hipotetis, tanpa atribusi testimoni. Perilaku carousel yang ada tetap. Heading dua area layanan adalah “Jelajahi Peluang Penerapan AI”; kartu IT Service Management dan Data Science sejajar dua kolom pada desktop/tablet (≥768 px), bertumpuk pada HP, dan mengikuti tinggi baris yang sama.
 
+**Keputusan audit ulang:** autoplay carousel pertanyaan tetap setiap 6 detik pada perangkat dengan hover. Gerak berhenti saat hover atau fokus; di layar sentuh atau saat reduced motion aktif, navigasi tetap manual. Pada HP, grid hero dan carousel menyusut mengikuti viewport dan teks pertanyaan membungkus tanpa membuat halaman bergulir horizontal.
+
 Lima tahap penerapan model AI tetap dalam urutan dan isi semula, dengan nomor yang terbaca serta konektor dekoratif. Pada ≥1280 px, flow horizontal mendapat penekanan sekali hanya bila seluruh daftar masuk viewport dan motion diizinkan: 420 ms per indikator dengan jeda awal 160 ms (total 1060 ms). Pengamat dilepas setelah pemicu dan animasi berhenti pada keadaan statis. Bila seluruh daftar tidak pernah terlihat bersamaan, flow tetap statis. Di bawah 1280 px, susunan vertikal memakai konektor statis; reduced motion dan browser tanpa observer juga selalu memiliki tampilan lengkap. Perubahan ukuran ke layar kecil atau preferensi reduced motion menghentikan penekanan. Motion tidak mengisyaratkan proses konsultasi sedang berlangsung. Portofolio, CTA, dan sistem label “Simulasi” tidak diubah.
 
 Pada fase prototype, pengantar menjelaskan inference sebagai penggunaan model AI untuk menghasilkan prediksi pada data baru, lalu menghubungkannya dengan kebutuhan aplikasi atau sistem. IT Service Management dan Data Science tetap menjadi dua area awal diskusi; deskripsinya menggunakan bahasa yang tidak menjanjikan hasil tertentu. Lima tahap penerapan model AI telah dikonfirmasi pemilik sebagai proses layanan dan dipertahankan. Penutup mengajak pengunjung mendiskusikan kebutuhan AI melalui kanal kontak yang sudah ada. Nama resmi layanan dan tujuan CTA tidak berubah.
 
 Bagian Portofolio memakai label “PORTOFOLIO”, judul “Jelajahi Portofolio Kami”, dan carousel horizontal tanpa akhir (`LoopCarousel`, tanpa dependensi baru; sebelum 7 Desember 2026 berupa grid tiga kolom). Tiga kartu terlihat di desktop (≥64rem), dua di tablet, satu dengan kartu berikutnya mengintip di HP. Kartu bergeser satu per satu ke kiri selama 5 detik, berhenti 2 detik, lalu mengulang tanpa lompatan saat kembali ke kartu pertama (set kartu digandakan dan posisi dipindah satu set di luar pandangan; salinan bersifat `inert`). Gerak berhenti saat disorot, difokus keyboard, disentuh, atau di luar layar; geser/scroll manual dan snap pada layar sentuh tetap tersedia; dengan `prefers-reduced-motion` carousel tidak bergerak otomatis. Tidak ada tombol panah atau jeda. Setiap kartu menaut penuh ke demonya dan memuat bidang, badge status serta CTA “Jelajahi Demo”. Status JejakAlumni adalah “Demo Konsep · Data Simulasi”. Kartu SplineVol memakai `splinevol-konseptual.svg` (kanvas 960 × 600 dengan label “Ilustrasi konseptual”), bidang “Riset Computer Vision”, dan status “Demo Penelitian · Visualisasi Konseptual”.
+
+**Keputusan terbaru:** mode manual dengan tombol Sebelumnya/Berikutnya tidak dipakai untuk portofolio. Autoplay berulang dikembalikan sesuai desain awal, tanpa tombol jeda. Pengecualian aksesibilitas di §1 tetap berlaku. Keputusan ini tidak mengubah carousel pertanyaan atau perbaikan layout hero.
 
 Sampul JejakAlumni memakai `jejak-alumni-konseptual.svg`, menggambarkan catatan alumni menuju grafik tren dan ringkasan masukan tanpa identitas, angka, atau hasil nyata. Kanvas 960 × 600, latar muda, panel putih, garis navy/biru, serta label “Ilustrasi konseptual” mengikuti gaya sampul Implan Gigi dan DocNext. Sampul ini menggantikan tangkapan layar pada kartu saja; halaman demo dan data simulasinya tetap.
 
@@ -177,7 +189,7 @@ Ilustrasi berupa SVG statis berlatar terang agar tidak menyerupai citra CBCT. Wa
 
 Halaman mengikuti pola Perencanaan Implan Gigi dan memakai ulang kelas `ig-*` dari `implan-gigi.css`, ditambah `splinevol.css`: kepala dengan label dan banner disclaimer, konteks, stepper lima tahap (ilustrasi di kiri dan penjelasan di kanan pada ≥64rem), hasil penelitian sebagai kartu metrik, tabel perbandingan metode dalam `details`, perangkat dengan tangkapan GUI, batasan, dan sumber. Tidak ada kontrol interaktif selain stepper dan tombol Sebelumnya/Berikutnya.
 
-Ilustrasi berupa SVG statis berlatar terang dengan bentuk lemon sintetis dan label “Ilustrasi Konseptual”; teks SVG 30 satuan pada kanvas 960 × 600. Kurva spline pada tahap 4 dihitung di browser sebagai natural cubic spline dari sembilan titik contoh. Tombol “Tonton Video Demo” di kepala halaman (juga pada Implan Gigi, menggantikan “Buka Aplikasi Demo”) tidak lagi disertai keterangan kecil; tautannya masih `#` menunggu video.
+Ilustrasi berupa SVG statis berlatar terang dengan bentuk lemon sintetis dan label “Ilustrasi Konseptual”; teks SVG 30 satuan pada kanvas 960 × 600. Kurva spline pada tahap 4 dihitung di browser sebagai natural cubic spline dari sembilan titik contoh. Tombol “Tonton Video Demo” di kepala halaman (juga pada Implan Gigi, menggantikan “Buka Aplikasi Demo”) tidak lagi disertai keterangan kecil dan membuka video YouTube di tab baru: SplineVol https://youtu.be/gbCSdxrcsI8, Implan Gigi (smartImplant) https://youtu.be/jD1c6Fmd96c.
 
 **Page demo AUDY**
 

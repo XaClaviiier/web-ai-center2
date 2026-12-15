@@ -718,7 +718,7 @@
     },
     "implan_gigi": {
       "judul": "Perencanaan Implan Gigi Berbasis AI",
-      "aplikasi_url": "#",
+      "aplikasi_url": "https://youtu.be/jD1c6Fmd96c",
       "deskripsi": "Demonstrasi interaktif yang memperkenalkan tahapan penelitian AI berbasis citra CBCT, mulai dari identifikasi area edentulous, segmentasi anatomi rahang, hingga rekomendasi dimensi dan visualisasi 3D.",
       "label": [
         "Demo Penelitian",
@@ -1090,7 +1090,7 @@
     },
     "splinevol": {
       "judul": "SplineVol",
-      "video_url": "#",
+      "video_url": "https://youtu.be/gbCSdxrcsI8",
       "deskripsi": "Demonstrasi alur penelitian sistem visi komputer yang mengukur volume produk hasil alam berbentuk aksi-simetris, seperti telur, lemon, dan jeruk, dari satu citra tampak atas tanpa merusak sampel.",
       "label": ["Demo Penelitian", "Visualisasi Konseptual", "Riset Terpublikasi Scopus Q1"],
       "disclaimer": "Demo ini merupakan visualisasi konseptual berdasarkan alur penelitian. Ilustrasi tidak berasal dari citra penelitian, dan tidak ada pengukuran volume yang dijalankan di halaman ini.",

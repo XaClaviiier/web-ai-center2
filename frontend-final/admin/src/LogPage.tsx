@@ -7,6 +7,7 @@ import { api } from '../../src/api/api';
 import { is401, useAdmin, useTitle } from './context';
 import Shell from './Shell';
 import SortHeader, { type ArahUrut } from './SortHeader';
+import ScrollableTable from './ScrollableTable';
 
 const KOLOM_LOG = [['waktu', 'Tanggal & Waktu'], ['aktivitas', 'Aktivitas'], ['username', 'Username']] as const;
 type KolomLog = (typeof KOLOM_LOG)[number][0];
@@ -87,8 +88,7 @@ export default function LogPage() {
     isi = (
       <>
         {data.items.length ? (
-          <div className="tabel-wadah log-tabel-wadah" role="region" tabIndex={0} aria-label="Log aktivitas">
-            <p className="tabel-petunjuk">Geser tabel ke samping untuk melihat seluruh kolom.</p>
+          <ScrollableTable className="log-tabel-wadah" label="Log aktivitas" sortable>
             <table className="tabel log-tabel">
               <caption className="sr-only">Riwayat aktivitas, terbaru dahulu</caption>
               <thead>
@@ -112,7 +112,7 @@ export default function LogPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollableTable>
         ) : (
           <State
             title={terfilter ? 'Tidak ada aktivitas yang cocok' : 'Belum ada aktivitas'}

@@ -210,7 +210,7 @@ function Pratinjau({ s, jenis, field }: { s: Skenario; jenis: Jenis; field: Fiel
         <strong>{jenis === 'invoice' ? f('pemasok', s.invoice.pemasok) : D.pembeli}</strong>
         <p className="field__bantuan">Dokumen sintetis</p>
       </div>
-      <h4>{teks}</h4>
+      <p className="dn-dok__judul">{teks}</p>
     </header>
   );
   const L = D.label_dokumen[jenis];
