@@ -91,7 +91,7 @@ export function Contact({ title, text, headingId = 'judul-kontak', className, te
     <section className={className ? `kontak ${className}` : 'kontak'} aria-labelledby={headingId}>
       <div className="wadah kontak__dalam">
         <div className={textClassName}>
-          <h2 id={headingId}>{title}</h2>
+          <h2 id={headingId}>{title.split('\n').map((baris, i) => <span key={i} className="kontak__baris">{i ? ' ' : ''}{baris}</span>)}</h2>
           <p>{text}</p>
         </div>
         <ContactActions />

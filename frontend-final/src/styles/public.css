@@ -278,6 +278,8 @@ body[data-halaman="index"] .hero {
 .lembar + .kontak { position: relative; border-radius: var(--radius-besar) var(--radius-besar) 0 0; margin-top: calc(var(--radius-besar) * -1); }
 .kontak__dalam { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--jarak-6); }
 .kontak__dalam > div:first-child { flex: 1 1 22rem; display: grid; gap: var(--jarak-3); }
+.kontak h2 { text-wrap: balance; }
+.kontak__baris { display: block; }
 .kontak p { max-width: 38rem; font-size: var(--teks-besar); }
 .kontak__aksi { display: flex; flex-wrap: wrap; gap: var(--jarak-4); min-width: 0; max-width: 100%; }
 .kontak__aksi .tombol { min-height: 3.5rem; padding: .75rem 1.5rem; gap: .625rem; font-size: var(--teks-isi); max-width: 100%; }
