@@ -26,7 +26,7 @@ function Perisai() {
 function Laporan({ data }: { data: Skenario }) {
   return (
     <div className="audy-laporan">
-      <h3><Icon name="berita" /> Contoh laporan · {data.nama}</h3>
+      <h3><Icon name="berita" /> Contoh laporan untuk ditinjau tim · {data.nama}</h3>
       <dl>
         <dt>Situasi fiktif</dt><dd>{data.ringkasan}</dd>
         <dt>Dampak</dt><dd>{data.risiko}</dd>
@@ -70,7 +70,7 @@ export default function Audy() {
       {!aktif ? (
         <div className="audy-awal" tabIndex={-1} ref={terbaru}>
           <h2>Halo, saya AUDY</h2>
-          <p>Pilih situasi untuk memulai percakapan.</p>
+          <p>Pilih satu situasi dan ikuti percakapan terpandu. Jawaban sudah disiapkan untuk demo.</p>
           <div className="audy-skenario">
             {skenario.map((s) => (
               <button key={s.nama} type="button" onClick={() => tampilkan(s, [])}>

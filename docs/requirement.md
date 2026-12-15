@@ -139,10 +139,10 @@ Portofolio menampilkan lima kartu dalam carousel horizontal: JejakAlumni, Perenc
 * Nilai transaksi, nama barang, dan nama pihak adalah buatan perancang. Pada Skenario 3 kode barang di invoice sengaja berbeda dari Purchase Order agar keraguan identitas barang nyata.
 * Nama "DocNext" adalah judul demo. Dokumen, antarmuka, dan copy dibuat sendiri, tanpa menyalin atau mengesankan afiliasi dengan vendor lain. Pengecekan web awal bukan clearance merek. \[terbuka\]
 
-**Demo SplineVol** adalah demo penelitian, berstatus "Demo Penelitian · Visualisasi Konseptual"; halaman demo menambah label "Riset Terpublikasi Scopus Q1". Demo ini hardcode di frontend: tanpa backend, kamera, unggah citra, maupun pengukuran volume. Rute produksi /layanan/inference-solutions/splinevol. Halaman memakai `noindex`.
+**Demo SplineVol** berstatus "Demo Penelitian · Visualisasi Konseptual", dengan label "Terbit di Journal of Food Engineering". Demo hardcode di frontend: tanpa backend, kamera, unggah citra, maupun pengukuran volume. Rute `/layanan/inference-solutions/splinevol` memakai `noindex`.
 
 * Isi: konteks, lima tahap terpandu (Akuisisi Citra, Pra-pengolahan, Segmentasi, Interpolasi Cubic Spline, Integrasi Volume), hasil penelitian, perbandingan metode, perangkat, batasan, sumber, dan kontak.
-* Seluruh klaim berasal dari artikel Siswantoro, Asmawati, dan Siswantoro (2022), Journal of Food Engineering 333, 111139. Pengecualian: "Scopus Q1" berasal dari slide presentasi proyek dan disetujui pemilik. Angka atau klaim lain dari slide tidak dipakai.
+* Klaim hasil berasal dari artikel Siswantoro, Asmawati, dan Siswantoro (2022), Journal of Food Engineering 333, 111139. Peringkat Q1 tidak ditampilkan tanpa sumber pemeringkatan, kategori, dan tahun. Waktu estimasi sistem bukan waktu seluruh proses; uji yang tidak mendeteksi perbedaan signifikan bukan bukti kesetaraan metode.
 * Hasil dilaporkan sebagai hasil pada 50 sampel (30 telur, 10 lemon, 10 jeruk), dibandingkan dengan water displacement. Batasan wajib tampil: hanya objek aksi-simetris, perlu pencahayaan stabil, dan penerapan grading otomatis masih rencana lanjutan.
 * Ilustrasi berupa bentuk lemon sintetis, bukan citra penelitian. Kurva pada tahap Interpolasi Cubic Spline dihitung sebagai natural cubic spline dari titik contoh; tidak ada perhitungan volume sampel.
 * Tidak boleh ada klaim akurasi di luar artikel, penghargaan, identitas klien, atau testimoni.

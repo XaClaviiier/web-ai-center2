@@ -83,7 +83,7 @@ const NAMA_FIELD: Record<Field, string> = {
 };
 const FIELD = Object.keys(NAMA_FIELD) as Field[];
 const STATUS: Record<Status, [string, string]> = {
-  sesuai: ['✓', 'Sesuai'],
+  sesuai: ['✓', 'Sesuai aturan yang diperiksa'],
   ditinjau: ['!', 'Perlu Ditinjau'],
   verifikasi: ['?', 'Perlu Verifikasi'],
 };
@@ -448,7 +448,7 @@ export default function DocNext() {
       <header className="wadah dn-kepala">
         <a className="tautan-panah dn-kembali" href="/layanan/inference-solutions#portofolio">
           <Icon name="kiri" size={18} />
-          Kembali ke Inference and Solutions
+          Kembali ke portofolio
         </a>
         <h1>{D.judul}</h1>
         <p className="dn-kepala__sub">{D.subjudul}</p>
@@ -466,7 +466,7 @@ export default function DocNext() {
         </div>
       </header>
       <section className="bagian wadah" aria-labelledby="dn-j-masalah">
-        <h2 id="dn-j-masalah">Satu transaksi, banyak dokumen untuk diperiksa</h2>
+        <h2 id="dn-j-masalah">Mengapa dokumen pengadaan perlu dibandingkan?</h2>
         <ul className="alur">
           {D.masalah.map((m) => (
             <li key={m.judul}>
@@ -479,6 +479,7 @@ export default function DocNext() {
       <section className="bagian bagian--muda dn-demo" id="demo" aria-labelledby="dn-j-demo">
         <div className="wadah">
           <h2 id="dn-j-demo">Telusuri tiga contoh transaksi</h2>
+          <p>Contoh hasil ekstraksi sudah disiapkan. Aturan perbandingan dihitung di browser; keputusan tetap di tangan peninjau.</p>
           <RuangKerja />
         </div>
       </section>

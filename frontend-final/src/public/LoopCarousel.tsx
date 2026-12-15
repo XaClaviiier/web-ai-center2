@@ -185,6 +185,13 @@ export default function LoopCarousel({ items, label }: { items: LoopItem[]; labe
     return () => io.disconnect();
   }, []);
 
+  // Salinan bisa tampil di viewport, jadi harus tetap bisa diklik. Tetap disembunyikan dari teknologi bantu
+  // dan dikeluarkan dari urutan Tab agar pembaca layar dan keyboard hanya menemui set asli.
+  useEffect(() => {
+    track.current?.querySelectorAll('.loop__item[aria-hidden] :is(a, button, input, select, textarea, [tabindex])')
+      .forEach((el) => el.setAttribute('tabindex', '-1'));
+  }, [jumlahSalinan, items]);
+
   const aktif = loop && !kurangGerak && !disorot && !difokus && !disentuh && terlihat;
 
   useEffect(() => {
@@ -265,7 +272,7 @@ export default function LoopCarousel({ items, label }: { items: LoopItem[]; labe
       >
         <ul className="loop__track" ref={track}>
           {Array.from({ length: jumlahSalinan }, (_, s) => items.map((item) => (
-            <li key={`${s}-${item.key}`} className="loop__item" aria-hidden={s !== asli || undefined} inert={s !== asli || undefined}>
+            <li key={`${s}-${item.key}`} className="loop__item" aria-hidden={s !== asli || undefined}>
               {item.isi}
             </li>
           )))}

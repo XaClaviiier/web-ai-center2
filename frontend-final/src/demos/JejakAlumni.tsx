@@ -72,7 +72,7 @@ interface Kpi {
 const KPI: Kpi[] = [
   { label: 'Tingkat respons kuesioner', nilai: (t) => persen(t.responden, t.lulusan), dasar: (t) => `${t.responden} dari ${t.lulusan} lulusan` },
   { label: 'Masa tunggu kerja (median)', nilai: (t) => t.median, dasar: (t) => `${t.terserap} responden terserap`, bulan: true },
-  { label: 'Terserap dunia kerja', nilai: (t) => persen(t.terserap, t.responden), dasar: (t) => `${t.terserap} dari ${t.responden} responden` },
+  { label: 'Mendapat kerja dalam 6 bulan', nilai: (t) => persen(t.terserap, t.responden), dasar: (t) => `${t.terserap} dari ${t.responden} responden` },
   { label: 'Kerja sesuai bidang', nilai: (t) => persen(t.sesuai, t.bekerja), dasar: (t) => `${t.sesuai} dari ${t.bekerja} yang bekerja` },
 ];
 
@@ -84,7 +84,7 @@ function Pembanding({ k, ini, lalu, tahunLalu }: { k: Kpi; ini: Total; lalu: Tot
   const besar = Math.abs(selisih);
   const teks = k.bulan
     ? `${bulan(besar)} bln ${selisih < 0 ? 'lebih singkat' : 'lebih lama'} dari ${tahunLalu}`
-    : `${selisih > 0 ? '+' : '−'}${besar} poin dari ${tahunLalu}`;
+    : `${selisih > 0 ? 'Naik' : 'Turun'} ${besar} poin persentase dari ${tahunLalu}`;
   const membaik = k.bulan ? selisih < 0 : selisih > 0;
   return (
     <p className={`ja-kpi__banding ja-kpi__banding--${membaik ? 'baik' : 'buruk'}`}>
@@ -122,7 +122,7 @@ function GrafikPenyerapan({ a, tahun, jurusan }: { a: Angkatan; tahun: string; j
 function GrafikStatus({ t, tahun, jurusan }: { t: Total; tahun: string; jurusan: string }) {
   return (
     <section className="ja-panel" aria-labelledby="ja-j-status">
-      <h3 className="ja-judul" id="ja-j-status">Status alumni saat ini</h3>
+      <h3 className="ja-judul" id="ja-j-status">Status saat mengisi kuesioner</h3>
       <p className="field__bantuan">
         {`Saat mengisi kuesioner · angkatan ${tahun} · ${jurusan === SEMUA ? 'semua jurusan' : jurusan}`}
       </p>
@@ -171,8 +171,8 @@ function PanelAi({ a, tahun, jurusan }: { a: Angkatan; tahun: string; jurusan: s
           <h3 className="ja-judul" id="ja-j-ringkas">Ringkasan untuk rapat kurikulum</h3>
           <span className="badge badge--simulasi">Simulasi Ringkasan AI</span>
         </div>
-        <p>{a.ringkasan}</p>
         <p className="field__bantuan">{cakupan}</p>
+        <p>{a.ringkasan}</p>
       </section>
     </div>
   );
@@ -283,7 +283,7 @@ function Penjelasan() {
         <p className="field__bantuan">{p.langkah_catatan}</p>
       </div>
       <div>
-        <h3>Data sekolah yang dipakai</h3>
+        <h3>Data yang ditampilkan di demo</h3>
         <ul className="ja-chip">
           {p.data.map((d) => <li key={d}>{d}</li>)}
         </ul>
@@ -303,13 +303,13 @@ export default function JejakAlumni() {
       <header className="wadah ja-kepala">
         <a className="tautan-panah ja-kembali" href="/layanan/inference-solutions#portofolio">
           <Icon name="kiri" size={18} />
-          Kembali ke Inference and Solutions
+          Kembali ke portofolio
         </a>
         <div className="ja-kepala__judul">
           <h1>JejakAlumni</h1>
           <span className="badge badge--simulasi">{D.status}</span>
         </div>
-        <p className="ja-kepala__sub">Tracer Study Otomatis</p>
+        <p className="ja-kepala__sub">Dasbor data lulusan dengan data simulasi</p>
         <div className="banner">
           <div className="banner__teks">
             <Icon name="peringatan" size={18} />

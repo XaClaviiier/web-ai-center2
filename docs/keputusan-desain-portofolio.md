@@ -7,6 +7,9 @@ Panduan untuk menambah atau mengubah kartu di **Inference and Solutions → Jela
 - Letakkan kartu di `#portofolio` pada `/layanan/inference-solutions`, bukan di Testimoni atau Beranda. Gunakan `PortfolioCard` dan `LoopCarousel`. Satu kartu menjadi satu tautan ke demo; pertahankan bidang, judul, deskripsi singkat, badge status, dan CTA. CTA adalah **Coba Demo** untuk demo interaktif dan **Lihat Demo** untuk demo statis (video atau visualisasi); tetapkan lewat field `cta` pada entri.
 - Gunakan sampul konseptual bergaya situs dengan rasio 960 × 600; beri label **Ilustrasi konseptual** bila gambar bukan artefak nyata. Jangan gunakan tampilan yang menyiratkan data atau hasil penelitian asli.
 - Di halaman demo, beri pengantar singkat dan label status sebelum interaksi. Bila simulasi perlu penjelasan batas, tampilkan disclaimer sebelum kontrol pertama. Letakkan konteks tambahan, hasil terverifikasi, batasan, dan sumber setelah pengalaman utama jika pengunjung tidak membutuhkannya untuk memulai.
+- Deskripsi kartu menyebut apa yang akan dilihat atau dicoba. Hero menjelaskan pengalaman di halaman; tempatkan batas simulasi sebelum interaksi. Bedakan metrik penelitian, keluaran simulasi, dan kemungkinan penerapan. Sebut cakupan metrik di dekat angkanya; klaim peringkat publikasi perlu sumber dan tahun.
+- Gunakan **Kembali ke portofolio** untuk tautan ke `#portofolio`. Penutup mengajak pengunjung membahas kebutuhan yang relevan dengan demo, tanpa meminta berkas asli atau menjanjikan hasil.
+- Pada kartu, gunakan badge kuning untuk jenis demo. Keterangan tambahan berupa teks biasa: **Data Simulasi** (JejakAlumni), **Dokumen simulasi** (DocNext), dan **Simulasi terpandu** (AUDY). SplineVol cukup dengan jenis demo. **Nonklinis** tetap berupa badge kuning pada kartu Implan Gigi. Label sampul dan disclaimer halaman demo tetap.
 
 ## Menambah kartu hardcode
 
@@ -29,7 +32,7 @@ Panduan untuk menambah atau mengubah kartu di **Inference and Solutions → Jela
 
 - Kartu pertama mulai di tengah viewport carousel. Autoplay maju satu kartu selama **5 detik** hingga pusat kartu berikutnya sejajar dengan pusat viewport, lalu diam **2 detik**. Setelah kartu terakhir, lanjut ke kartu pertama dengan arah dan ritme yang sama: tanpa gerak mundur, lompatan, atau jeda tambahan. Jangan mengubah ritme ketika menambah kartu.
 - **Desktop (≥64 rem):** satu kartu aktif di tengah dan satu kartu penuh di tiap sisi. **Tablet (48–<64 rem):** satu kartu aktif di tengah dengan sebagian kedua tetangganya terlihat. **HP (<48 rem):** kartu aktif selebar 85% viewport carousel; kartu tetangga mengintip di kedua sisi. Swipe di layar sentuh juga berhenti di tengah kartu.
-- Jaga fokus terlihat. Autoplay berhenti saat hover, fokus, sentuhan, atau carousel di luar layar. Saat `prefers-reduced-motion` aktif, tidak ada autoplay; pengguna tetap bisa menggeser manual. Salinan untuk loop bersifat `inert` dan disembunyikan dari teknologi bantu.
+- Jaga fokus terlihat. Autoplay berhenti saat hover, fokus, sentuhan, atau carousel di luar layar. Saat `prefers-reduced-motion` aktif, tidak ada autoplay; pengguna tetap bisa menggeser manual. Salinan untuk loop disembunyikan dari teknologi bantu (`aria-hidden`) dan tautannya keluar dari urutan Tab, tetapi tetap bisa diklik karena salinan dapat tampil di viewport. Jangan pakai `inert` pada salinan.
 - Carousel portofolio yang sudah ada tidak memiliki tombol Sebelumnya/Berikutnya atau tombol jeda; ini pengecualian yang dicatat di [desain situs](design.md), bukan pola untuk carousel baru. Carousel pertanyaan di hero Inference terpisah dan tidak ikut berubah.
 
 ## Sumber dan batas publikasi

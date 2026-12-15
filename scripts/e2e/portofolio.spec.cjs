@@ -63,13 +63,31 @@ test.describe('Portofolio Inference', () => {
     await page.goto(`${DEMO}#portofolio`);
     await terhidrasi(page);
     await expect(page.locator('#j-porto')).toHaveText('Jelajahi Portofolio Kami');
-    const judul = page.locator('#portofolio li:not([inert]) h3');
+    const judul = page.locator('#portofolio li:not([aria-hidden]) h3');
     await expect(judul).toHaveCount(KARTU.length);
     expect((await judul.allTextContents()).toSorted()).toEqual(KARTU.toSorted());
-    await page.locator('#portofolio li:not([inert]) a[href$="/audy"]').click();
+    await page.locator('#portofolio li:not([aria-hidden]) a[href$="/audy"]').click();
     await expect(page).toHaveURL(`${DEMO}/audy`);
     await expect(page.locator('h1')).toHaveText(/AUDY/);
     expect(galat).toEqual([]);
+  });
+
+  test('kartu salinan yang terlihat tetap bisa diklik, tetapi tidak masuk urutan Tab', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 375, height: 900 });
+    await page.goto(`${DEMO}#portofolio`);
+    await terhidrasi(page);
+    // Kondisi setelah satu putaran autoplay: kartu pertama dari salinan berikutnya berada di tengah viewport.
+    await page.locator('#portofolio .loop__item').nth(3 * KARTU.length).evaluate((li) => li.scrollIntoView({ inline: 'center', block: 'center' }));
+    const viewport = page.locator('#portofolio .loop__viewport');
+    await expect.poll(() => viewport.evaluate((v) => {
+      const r = v.getBoundingClientRect();
+      return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('.loop__item')?.hasAttribute('aria-hidden');
+    })).toBe(true);
+    expect(await page.locator('#portofolio li[aria-hidden] a').evaluateAll((as) => as.every((a) => a.tabIndex === -1))).toBe(true);
+    const kotak = await viewport.boundingBox();
+    await page.mouse.click(kotak.x + kotak.width / 2, kotak.y + kotak.height / 2);
+    await expect(page).toHaveURL(`${DEMO}/jejak-alumni`);
   });
 
   for (const slug of SLUG) {

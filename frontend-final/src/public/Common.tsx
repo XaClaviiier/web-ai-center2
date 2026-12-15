@@ -260,6 +260,7 @@ export type Portfolio = (typeof konten.inference.portofolio)[number];
 
 /** Kartu "Jelajahi Portofolio Kami" di Inference: seluruh kartu satu tautan ke halaman demo. */
 export function PortfolioCard({ portfolio: p }: { portfolio: Portfolio }) {
+  const [jenis, ...keterangan] = p.status.split('·').map((label) => label.trim());
   return (
     <article className="kartu kartu-album">
       <a className="kartu-album__tautan" href={route(p.href)}>
@@ -269,7 +270,10 @@ export function PortfolioCard({ portfolio: p }: { portfolio: Portfolio }) {
           <h3>{p.judul}</h3>
           <p className="teks-sekunder">{p.deskripsi}</p>
           <div className="porto__status">
-            {p.status.split('·').map((status) => <span key={status} className="badge badge--simulasi">{status.trim()}</span>)}
+            <span className="badge badge--simulasi">{jenis}</span>
+            {keterangan.map((label) => label === 'Nonklinis'
+              ? <span key={label} className="badge badge--simulasi">{label}</span>
+              : <span key={label} className="porto__keterangan">{label}</span>)}
           </div>
           <span className="tautan-panah">{p.cta}<Icon name="panah" size={18} /></span>
         </div>

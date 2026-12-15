@@ -281,7 +281,7 @@ export default function ImplanGigi() {
       <header className="wadah ig-kepala">
         <a className="tautan-panah ig-kembali" href="/layanan/inference-solutions#portofolio">
           <Icon name="kiri" size={18} />
-          Kembali ke Inference and Solutions
+          Kembali ke portofolio
         </a>
         <div className="ig-kepala__baris">
           <h1>{D.judul}</h1>

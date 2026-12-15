@@ -141,7 +141,8 @@ body[data-halaman="inference"] .hero__aksi { margin-top: var(--jarak-5); }
 .porto .badge { white-space: normal; border-radius: var(--radius-sedang); }
 .porto .kartu-album__tautan:hover h3 { color: var(--warna-biru); }
 .porto .badge { vertical-align: top; }
-.porto__status { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--jarak-2); }
+.porto__status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--jarak-2); }
+.porto__keterangan { color: var(--warna-teks-sekunder); font-size: var(--teks-kecil); }
 /* Portofolio Inference memakai LoopCarousel (3 kartu terlihat di desktop). min-width: 0 agar item grid .bagian tidak melebar mengikuti track carousel. */
 .porto { min-width: 0; }
 .porto .kartu-album__tautan .kartu__isi { padding: var(--jarak-4); }
@@ -385,6 +386,13 @@ body[data-halaman="pelatihan"] .sampul--belajar { background: linear-gradient(11
 body[data-halaman="pelatihan"] .sampul h1 { max-width: 20ch; }
 .pelatihan-eyebrow, .sampul .pelatihan-eyebrow { font-size: var(--teks-kecil); font-weight: 600; letter-spacing: .04em; color: var(--warna-navy); }
 .pelatihan-pemilih h2 { max-width: 32ch; font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); }
+.pelatihan-pemilih__interaktif:not([hidden]) { display: grid; gap: var(--jarak-3); }
+.pelatihan-petunjuk { display: none; }
+.pelatihan-hasil a[hidden] { display: none; }
+@media (max-width: 47.99rem) {
+  body[data-halaman="pelatihan"] .pelatihan-pilihan__item { padding-block: var(--jarak-2); }
+  .pelatihan-petunjuk { display: block; }
+}
 .pelatihan-pilihan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--jarak-3); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .pelatihan-pilihan__item { display: flex; align-items: flex-start; gap: var(--jarak-3); padding: var(--jarak-4); border: 1px solid rgba(10, 34, 64, .22); border-radius: var(--radius-sedang); background: var(--warna-putih); cursor: pointer; }
 .pelatihan-pilihan__item input { flex: none; margin: .3em 0 0; width: 1.125rem; height: 1.125rem; accent-color: var(--warna-biru); }
@@ -397,7 +405,13 @@ body[data-halaman="pelatihan"] .sampul h1 { max-width: 20ch; }
 .pelatihan-subjudul { max-width: 40ch; }
 .pelatihan-isi { display: grid; gap: var(--jarak-3); max-width: var(--lebar-baca); }
 .pelatihan-fokus { display: grid; gap: var(--jarak-2); max-width: var(--lebar-baca); padding-left: 1.25rem; list-style: disc; }
-.pelatihan-reguler { padding-block: var(--jarak-5) var(--jarak-7); }
+.pelatihan-program { display: grid; gap: var(--jarak-4); width: 100%; }
+.pelatihan-program > header, .pelatihan-program__isi { display: grid; align-content: start; gap: var(--jarak-3); }
+.pelatihan-program__isi { justify-items: start; }
+@media (min-width: 64rem) {
+  .pelatihan-program { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--jarak-7); }
+}
+.pelatihan-reguler { padding-block: 0 clamp(var(--jarak-6), 4vw, var(--jarak-7)); }
 .pelatihan-reguler .segera { max-width: var(--lebar-baca); gap: var(--jarak-3); padding: clamp(var(--jarak-5), 3vw, var(--jarak-6)); border: 2px dashed #A1A8AF; }
 .pelatihan-reguler .pelatihan-eyebrow { display: inline-flex; justify-self: start; padding: var(--jarak-1) .625rem; border: 1px solid #D1D5DB; border-radius: var(--radius-penuh); background: #F3F4F6; color: #4B5563; font-size: var(--teks-kecil); font-weight: 600; line-height: 1.4; letter-spacing: normal; }
 .pelatihan-reguler h2 { font-size: var(--judul-3); }
@@ -565,7 +579,7 @@ body[data-halaman="tim"] .kepala-halaman { padding-top: var(--jarak-6); }
 .tak-ditemukan { display: grid; justify-items: start; gap: var(--jarak-4); padding-block: var(--jarak-9); }
 .tak-ditemukan__kode { font: 800 clamp(5rem, 4rem + 8vw, 6rem)/1 var(--font-judul); color: var(--warna-biru); }
 
-/* Hero Pelatihan dan Inference memenuhi layar: tinggi layar dikurangi navbar dan breadcrumb. */
+/* Hero Pelatihan, Inference, dan Tentang Kami memenuhi layar setelah navbar dan breadcrumb. */
 body[data-halaman="pelatihan"] .sampul,
 body[data-halaman="inference"] .sampul:first-of-type,
 body[data-halaman="tentang-kami"] .tentang-sampul {
@@ -579,7 +593,7 @@ body[data-halaman="pelatihan"] main,
 body[data-halaman="tentang-kami"] main { --warna-teks-sekunder: var(--warna-navy); }
 body[data-halaman="pelatihan"] .sampul ~ section:not(.kontak),
 body[data-halaman="tentang-kami"] .tentang-sampul ~ section:not(.kontak) { font-size: 1.1875rem; line-height: 1.75; }
-body[data-halaman="pelatihan"] .sampul ~ section:not(.kontak) p,
+body[data-halaman="pelatihan"] .sampul ~ section:not(.kontak) p:where(:not(.pelatihan-eyebrow):not(.pelatihan-petunjuk)),
 body[data-halaman="pelatihan"] .sampul ~ section:not(.kontak) li,
 body[data-halaman="tentang-kami"] .tentang-sampul ~ section:not(.kontak) p,
 body[data-halaman="tentang-kami"] .tentang-sampul ~ section:not(.kontak) li { font-size: 1.1875rem; line-height: 1.75; color: var(--warna-navy); font-weight: 500; max-width: 62ch; }
@@ -599,11 +613,21 @@ body[data-halaman="pelatihan"] .sampul--belajar {
     linear-gradient(to bottom, var(--warna-langit) 0%, color-mix(in srgb, var(--warna-langit) 88%, transparent) 55%, color-mix(in srgb, var(--warna-navy) 35%, transparent) 100%),
     url("/assets/img/ruang-pelatihan.jpg") center / cover no-repeat;
 }
+body[data-halaman="pelatihan"] :is(.bagian:not(.pelatihan-reguler), .kontak) { padding-block: clamp(var(--jarak-6), 4vw, var(--jarak-7)); }
+body[data-halaman="pelatihan"] .pelatihan-pemilih { gap: var(--jarak-4); }
+@media (max-width: 47.99rem) {
+  body[data-halaman="pelatihan"] .sampul--belajar .tombol--kedua { background: var(--warna-langit-muda); }
+}
 @media (min-width: 48rem) {
   body[data-halaman="pelatihan"] .sampul--belajar {
     background:
       linear-gradient(to right, var(--warna-langit) 0%, var(--warna-langit) 38%, color-mix(in srgb, var(--warna-langit) 70%, transparent) 55%, color-mix(in srgb, var(--warna-navy) 28%, transparent) 100%),
       url("/assets/img/ruang-pelatihan.jpg") right center / cover no-repeat;
+  }
+  @media (width < 80rem) {
+    body[data-halaman="pelatihan"] .sampul--belajar {
+      background-image: linear-gradient(to right, var(--warna-langit), color-mix(in srgb, var(--warna-langit) 88%, transparent)), url("/assets/img/ruang-pelatihan.jpg");
+    }
   }
 }
 

@@ -1,7 +1,6 @@
 ---
 import PublicLayout from '../../layouts/PublicLayout.astro';
 import { Breadcrumb, Contact, LinkButton } from '../../public/Common';
-import TrainingChooser from '../../public/TrainingChooser';
 import { konten } from '../../shared/content';
 
 const p = konten.pelatihan;
@@ -22,17 +21,52 @@ const wa = konten.kontak.whatsapp_url;
   <section class="bagian wadah pelatihan-pemilih" id="pilihan-pelatihan" aria-labelledby="j-pilihan">
     <h2 id="j-pilihan">Pelatihan Mana yang Sesuai dengan Kebutuhan Anda?</h2>
     <p class="bagian__sub">Pilih kebutuhan yang paling mendekati tujuan Anda untuk melihat jalur layanan yang dapat dipertimbangkan.</p>
-    <TrainingChooser client:load />
+    <div class="pelatihan-pemilih__interaktif" hidden>
+      <p class="pelatihan-petunjuk">Setelah memilih, lihat rekomendasi di bawah pilihan.</p>
+      <fieldset class="pelatihan-pilihan">
+        <legend class="sr-only">Pilih kebutuhan pelatihan</legend>
+        {p.jalur.map((j, i) => (
+          <label class="pelatihan-pilihan__item">
+            <input type="radio" name="jalur-pelatihan" value={i} />
+            <span>{j.kebutuhan}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div class="pelatihan-hasil">
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <p class="teks-sekunder">Pilih satu kebutuhan untuk melihat rekomendasi.</p>
+        </div>
+        <a class="tautan-panah" hidden></a>
+      </div>
+      {p.jalur.map((j) => (
+        <template data-href={j.href} data-tautan={j.tautan}>
+          <div class="pelatihan-hasil__isi">
+            <h3>{j.layanan}</h3>
+            <p>{j.alasan}</p>
+          </div>
+        </template>
+      ))}
+    </div>
+    <ul class="pelatihan-pemilih__langsung">
+      <li><a class="tautan-panah" href="#khusus">Lihat Pelatihan Khusus</a></li>
+      <li><a class="tautan-panah" href="#workshop">Lihat Workshop Bisnis</a></li>
+    </ul>
     <p class="teks-sekunder">Jika kebutuhan Anda mencakup keduanya, bentuk kegiatan dapat ditentukan melalui konsultasi.</p>
   </section>
   <section class="bagian bagian--muda" id="khusus" aria-labelledby="j-khusus">
     <div class="wadah">
-      <p class="pelatihan-eyebrow">Pengembangan Kompetensi</p>
-      <h2 id="j-khusus">Pelatihan Khusus</h2>
-      <h3 class="pelatihan-subjudul">Pembelajaran AI yang Relevan dengan Kebutuhan Anda</h3>
-      <div class="pelatihan-isi">{p.khusus_isi.map((teks) => <p>{teks}</p>)}</div>
-      <ul class="pelatihan-fokus">{p.khusus_fokus.map((teks) => <li>{teks}</li>)}</ul>
-      <LinkButton href={wa} icon="pesan" external>Konsultasi Gratis</LinkButton>
+      <div class="pelatihan-program">
+        <header>
+          <p class="pelatihan-eyebrow">Pengembangan Kompetensi</p>
+          <h2 id="j-khusus">Pelatihan Khusus</h2>
+        </header>
+        <div class="pelatihan-program__isi">
+          <h3 class="pelatihan-subjudul">Pembelajaran AI yang Relevan dengan Kebutuhan Anda</h3>
+          <div class="pelatihan-isi">{p.khusus_isi.map((teks) => <p>{teks}</p>)}</div>
+          <ul class="pelatihan-fokus">{p.khusus_fokus.map((teks) => <li>{teks}</li>)}</ul>
+          <LinkButton href={wa} icon="pesan" external>Konsultasi Gratis</LinkButton>
+        </div>
+      </div>
       <div class="pelatihan-workflow">
         <h3>Empat Langkah Konsultasi Pelatihan</h3>
         <ol class="alur" role="list">
@@ -48,12 +82,18 @@ const wa = konten.kontak.whatsapp_url;
     </div>
   </section>
   <section class="bagian wadah" id="workshop" aria-labelledby="j-workshop">
-    <p class="pelatihan-eyebrow">Eksplorasi AI untuk Organisasi</p>
-    <h2 id="j-workshop">Workshop &amp; Seminar untuk Bisnis</h2>
-    <h3 class="pelatihan-subjudul">Mengenal Potensi AI dalam Proses Bisnis</h3>
-    <div class="pelatihan-isi">{p.workshop_isi.map((teks) => <p>{teks}</p>)}</div>
-    <ul class="pelatihan-fokus">{p.workshop_fokus.map((teks) => <li>{teks}</li>)}</ul>
-    <LinkButton href={wa} icon="pesan" external>Tanya Workshop Bisnis</LinkButton>
+    <div class="pelatihan-program">
+      <header>
+        <p class="pelatihan-eyebrow">Eksplorasi AI untuk Organisasi</p>
+        <h2 id="j-workshop">Workshop &amp; Seminar untuk Bisnis</h2>
+      </header>
+      <div class="pelatihan-program__isi">
+        <h3 class="pelatihan-subjudul">Mengenal Potensi AI dalam Proses Bisnis</h3>
+        <div class="pelatihan-isi">{p.workshop_isi.map((teks) => <p>{teks}</p>)}</div>
+        <ul class="pelatihan-fokus">{p.workshop_fokus.map((teks) => <li>{teks}</li>)}</ul>
+        <LinkButton href={wa} icon="pesan" external>Tanya Workshop Bisnis</LinkButton>
+      </div>
+    </div>
   </section>
   <section class="bagian wadah pelatihan-reguler" id="reguler" aria-labelledby="j-reguler">
     <div class="segera">
@@ -68,3 +108,28 @@ const wa = konten.kontak.whatsapp_url;
     text="Baik untuk pengembangan kompetensi maupun eksplorasi peluang AI di organisasi, UBAYA AI Center terbuka untuk mendiskusikan bentuk kegiatan yang sesuai dengan kebutuhan Anda."
   />
 </PublicLayout>
+
+<script>
+  const pemilih = document.querySelector<HTMLElement>('.pelatihan-pemilih__interaktif');
+  const langsung = document.querySelector<HTMLElement>('.pelatihan-pemilih__langsung');
+  const status = pemilih?.querySelector('[role="status"]');
+  const tautan = pemilih?.querySelector<HTMLAnchorElement>('.pelatihan-hasil a');
+  const hasil = pemilih?.querySelectorAll('template');
+  if (pemilih && langsung && status && tautan && hasil) {
+    const tampilkan = (input: HTMLInputElement) => {
+      const pilihan = hasil[Number(input.value)];
+      if (!pilihan) return;
+      status.replaceChildren(pilihan.content.cloneNode(true));
+      tautan.href = pilihan.dataset.href ?? '';
+      tautan.textContent = pilihan.dataset.tautan ?? '';
+      tautan.hidden = false;
+    };
+    pemilih.addEventListener('change', ({ target }) => {
+      if (target instanceof HTMLInputElement && target.checked) tampilkan(target);
+    });
+    const dipilih = pemilih.querySelector<HTMLInputElement>('input:checked');
+    if (dipilih) tampilkan(dipilih);
+    langsung.hidden = true;
+    pemilih.hidden = false;
+  }
+</script>
