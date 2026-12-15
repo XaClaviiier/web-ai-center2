@@ -167,6 +167,7 @@ export function ImageField({ f, value, galat, bacaSaja, daftarkan, tampilGalat, 
 }) {
   const id = `f-${f.nama}`;
   const input = useRef<HTMLInputElement | null>(null);
+  const [gambarGagal, setGambarGagal] = useState<string | null>(null);
   const describedby = [f.bantuan && `${id}-bantuan`, `${id}-galat`].filter(Boolean).join(' ');
 
   return (
@@ -174,7 +175,11 @@ export function ImageField({ f, value, galat, bacaSaja, daftarkan, tampilGalat, 
       <label htmlFor={id}><Judul f={f} /></label>
       <div className="unggah">
         <div className="unggah__pratinjau">
-          {value ? <img src={image(value)} alt="Pratinjau gambar" /> : <GambarKosong className="unggah__kosong" jenis={f.nama === 'foto' ? 'orang' : 'gambar'} label="Belum ada gambar" />}
+          {value && value !== gambarGagal ? (
+            <img key={value} src={image(value)} alt="Pratinjau gambar" onError={() => setGambarGagal(value)} />
+          ) : (
+            <GambarKosong className="unggah__kosong" jenis={f.nama === 'foto' ? 'orang' : 'gambar'} label={value ? 'Gambar gagal dimuat' : 'Belum ada gambar'} />
+          )}
           {!f.wajib && value && !bacaSaja && (
             <Button
               variant="bahaya"

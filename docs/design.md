@@ -4,6 +4,8 @@
 
 Semua tempat gambar di admin yang belum terisi atau gagal dimuat memakai template `GambarKosong`: bidang biru muda (`--warna-langit-muda`, di tabel `--warna-langit`), garis putus-putus tipis, dan ikon garis biru. Ini berlaku untuk thumbnail tabel Berita, Dokumentasi, dan Tim, avatar Testimoni, pratinjau input Gambar/Foto, serta galeri Dokumentasi kosong. Ikon pemandangan dipakai untuk gambar konten dan ikon orang untuk foto (Testimoni, Tim). Bidang kosong tidak boleh berupa blok gelap atau navy; label aksesibel tetap “Belum ada gambar” atau “Tanpa foto: [nama]”. Situs publik tetap menampilkan inisial bila testimoni tanpa foto.
 
+Pada pratinjau input Gambar/Foto, bedakan input kosong (“Belum ada gambar”) dari gambar terpilih yang gagal dimuat (“Gambar gagal dimuat”). Gunakan template yang sama, tanpa menghapus nilai input; memilih gambar pengganti menampilkan pratinjau baru.
+
 ## Pengurutan tabel admin — Desember 2026
 
 Header kolom yang bisa diurutkan berupa tombol teks dengan chevron hijau pada semua kolom yang dapat diurutkan. Klik, Enter, atau Spasi membalik arah naik dan turun, dan `aria-sort` diperbarui. Klik mouse tidak menggambar kotak; fokus keyboard ditandai garis bawah biru 2 px, atau garis bawah warna sistem ketika forced colors aktif. Kolom yang bisa diurutkan: Berita dan Dokumentasi pada Tanggal publikasi dan Status (Trash: Tanggal publikasi saja); Testimoni pada Status saja, dengan header Posisi tampil sebagai “Jabatan/Status” (label form tetap Posisi) dan Trash tanpa pengurutan; Log Aktivitas pada Tanggal & Waktu, Aktivitas, dan Username. Tabel Tim tidak bisa diurutkan.
